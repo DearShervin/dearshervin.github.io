@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,628 +9,297 @@
     content="Graduate portfolio of Shervin Iranaghideh — Computer Science (SRBIAU), Machine Learning, Natural Language Processing, Big Data, Research, Experience, and Projects."
   />
 
-  <!-- Google Fonts: Inter -->
+  <!-- Typography: Space Grotesk (Display), Plus Jakarta Sans (Body), JetBrains Mono (Indices/Code) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            canvas: 'var(--bg-canvas)',
-            surface: 'var(--bg-surface)',
-            ink: 'var(--ink-primary)',
-            muted: 'var(--ink-muted)',
-            accent: 'var(--accent-primary)',
-            accentHover: 'var(--accent-hover)',
-            hairline: 'var(--hairline-color)',
-          },
-        },
-      },
-    };
-  </script>
-
-  <style>
-    /* =========================================================================
-       COLOR PALETTE TOKENS (WARM EDITORIAL CREAM, CHARCOAL INK & TERRACOTTA)
-       ========================================================================= */
-    :root {
-      --bg-canvas: #F3F1EB;
-      --bg-surface: #EAE6DC;
-      --ink-primary: #1B1A18;
-      --ink-muted: #68645D;
-      --accent-primary: #C85A32;
-      --accent-hover: #A84623;
-      --hairline-color: #2E2B27;
-
-      --header-h: 62px;
-      --footer-h: 74px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html,
-    body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background-color: var(--bg-canvas);
-      color: var(--ink-primary);
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    /* =========================================================================
-       HORIZONTAL TIMELINE VIEWPORT (LEFT-TO-RIGHT READING FLOW)
-       ========================================================================= */
-    #horizontal-viewport {
-      position: fixed;
-      top: var(--header-h);
-      bottom: var(--footer-h);
-      left: 0;
-      right: 0;
-      overflow-x: auto;
-      overflow-y: hidden;
-      display: flex;
-      align-items: stretch;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior-x: contain;
-      cursor: grab;
-      user-select: none;
-    }
-
-    #horizontal-viewport::-webkit-scrollbar {
-      display: none;
-    }
-
-    #horizontal-viewport.is-dragging {
-      cursor: grabbing;
-    }
-
-    #timeline-track {
-      display: flex;
-      flex-direction: row;
-      align-items: stretch;
-      height: 100%;
-      padding-left: clamp(20px, 4vw, 56px);
-      padding-right: clamp(28px, 6vw, 88px);
-      gap: 0;
-    }
-
-    /* =========================================================================
-       CARDLESS EDITORIAL CHAPTER COLUMNS
-       No boxed frames or card shadows — separated only by vertical datum lines
-       ========================================================================= */
-    .chapter {
-      position: relative;
-      flex: 0 0 auto;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      gap: 16px;
-      padding-top: clamp(14px, 2.4vh, 28px);
-      padding-bottom: clamp(14px, 2.4vh, 28px);
-      padding-right: clamp(24px, 3.6vw, 52px);
-      overflow-y: auto;
-      scrollbar-width: none;
-    }
-
-    .chapter::-webkit-scrollbar {
-      display: none;
-    }
-
-    .chapter + .chapter {
-      padding-left: clamp(24px, 3.6vw, 52px);
-    }
-
-    /* Subtle vertical datum divider between chapters */
-    .chapter + .chapter::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: clamp(16px, 3vh, 30px);
-      bottom: clamp(16px, 3vh, 30px);
-      width: 1px;
-      background-color: var(--hairline-color);
-      opacity: 0.16;
-    }
-
-    /* Tailored chapter widths for balanced horizontal rhythm */
-    .chapter-intro {
-      width: clamp(320px, 29vw, 430px);
-    }
-
-    .chapter-research {
-      width: clamp(360px, 35vw, 500px);
-    }
-
-    .chapter-experience {
-      width: clamp(350px, 34vw, 490px);
-    }
-
-    .chapter-projects {
-      width: clamp(360px, 35vw, 510px);
-    }
-
-    .chapter-talks {
-      width: clamp(410px, 42vw, 600px);
-    }
-
-    .chapter-skills {
-      width: clamp(350px, 33vw, 470px);
-    }
-
-    .chapter-coursework {
-      width: clamp(360px, 34vw, 490px);
-    }
-
-    .chapter-contact {
-      width: clamp(340px, 33vw, 470px);
-    }
-
-    /* Compact editorial chapter headline so bottom elements never clip */
-    .chapter-title {
-      font-size: clamp(1.02rem, 1.42vw, 1.38rem);
-      line-height: 1.13;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      text-transform: uppercase;
-      color: var(--ink-primary);
-    }
-
-    /* Borderless editorial media frames */
-    .visual-frame {
-      position: relative;
-      overflow: hidden;
-      border-radius: 4px;
-      background-color: var(--bg-surface);
-    }
-
-    .visual-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
-    }
-
-    .visual-frame:hover img {
-      transform: scale(1.03);
-    }
-
-    /* Terracotta highlight tags */
-    .accent-tag {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 8px;
-      background-color: var(--accent-primary);
-      color: #F8F6F1;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      border-radius: 2px;
-      line-height: 1.3;
-    }
-
-    /* Minimal editorial link */
-    .editorial-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--accent-primary);
-      transition: color 0.2s ease;
-    }
-
-    .editorial-link:hover {
-      color: var(--accent-hover);
-    }
-
-    .editorial-link .arrow {
-      display: inline-block;
-      transition: transform 0.2s ease;
-    }
-
-    .editorial-link:hover .arrow {
-      transform: translateX(4px);
-    }
-
-    /* Interactive borderless talk item */
-    .talk-item {
-      cursor: pointer;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-      border-radius: 3px;
-    }
-
-    .talk-item:hover {
-      background-color: rgba(200, 90, 50, 0.055);
-    }
-
-    /* Borderless underline inputs for static Contact composer */
-    .editorial-input {
-      width: 100%;
-      background: transparent;
-      border: none;
-      border-bottom: 1px solid rgba(46, 43, 39, 0.28);
-      padding: 7px 0;
-      font-size: 12.5px;
-      color: var(--ink-primary);
-      outline: none;
-      border-radius: 0;
-      transition: border-color 0.2s ease;
-    }
-
-    .editorial-input::placeholder {
-      color: var(--ink-muted);
-      opacity: 0.85;
-    }
-
-    .editorial-input:focus {
-      border-bottom-color: var(--accent-primary);
-    }
-
-    /* =========================================================================
-       BOTTOM TIMELINE SCRUBBER (1-TO-1 TICK & LABEL ALIGNMENT)
-       ========================================================================= */
-    .timeline-track-zone {
-      position: relative;
-      height: 22px;
-      display: flex;
-      align-items: center;
-      cursor: pointer;
-      touch-action: none;
-    }
-
-    .timeline-base-line {
-      position: absolute;
-      left: 0;
-      right: 0;
-      height: 1.5px;
-      background-color: var(--hairline-color);
-      opacity: 0.72;
-    }
-
-    .timeline-progress-fill {
-      position: absolute;
-      left: 0;
-      height: 6px;
-      width: 2%;
-      background-color: var(--accent-primary);
-      border-radius: 1px;
-      will-change: width;
-    }
-
-    .timeline-tick {
-      position: absolute;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      width: 1.5px;
-      height: 12px;
-      background-color: var(--hairline-color);
-      pointer-events: none;
-    }
-
-    .timeline-label-btn {
-      position: absolute;
-      top: 0;
-      white-space: nowrap;
-    }
-
-    /* =========================================================================
-       SLIDE-OVER EDITORIAL DRAWER (INDEX, PROJECT DOSSIER, TALK DETAILS)
-       ========================================================================= */
-    #editorial-drawer {
-      transition: opacity 0.28s ease;
-    }
-
-    #editorial-drawer-panel {
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    #editorial-drawer.is-closed {
-      pointer-events: none;
-      opacity: 0;
-    }
-
-    #editorial-drawer.is-closed #editorial-drawer-panel {
-      transform: translateX(100%);
-    }
-
-    /* Subtle non-intrusive toast */
-    #toast-banner {
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-
-    #toast-banner.is-hidden {
-      opacity: 0;
-      transform: translate(-50%, 10px);
-      pointer-events: none;
-    }
-
-    /* =========================================================================
-       RESPONSIVE MOBILE ADJUSTMENTS
-       ========================================================================= */
-    @media (max-width: 640px) {
-      :root {
-        --header-h: 54px;
-        --footer-h: 82px;
-      }
-
-      .chapter-intro,
-      .chapter-research,
-      .chapter-experience,
-      .chapter-projects,
-      .chapter-talks,
-      .chapter-skills,
-      .chapter-coursework,
-      .chapter-contact {
-        width: 90vw;
-      }
-
-      .chapter {
-        gap: 14px;
-        padding-top: 14px;
-        padding-bottom: 22px;
-        padding-right: 20px;
-      }
-
-      .chapter + .chapter {
-        padding-left: 20px;
-      }
-
-      .timeline-track-zone {
-        height: 18px;
-      }
-
-      .timeline-label-btn {
-        transform: translateX(-50%);
-        text-align: center;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="./styles.css" />
 </head>
-<body class="bg-canvas text-ink selection:bg-accent selection:text-white">
+<body>
+  <a href="#intro" class="skip-link">Skip to main content</a>
+  <div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
 
   <!-- =======================================================================
-       TOP FIXED EDITORIAL HEADER
+       TOP FIXED HEADER (2026 badge removed per request)
        ======================================================================= -->
-  <header
-    class="fixed top-0 left-0 right-0 z-30 bg-canvas/95 backdrop-blur-sm border-b border-hairline flex items-center justify-between px-4 sm:px-8 lg:px-10"
-    style="height: var(--header-h);"
-  >
-    <!-- Left Identity -->
-    <button
-      id="brand-home-btn"
-      type="button"
-      class="flex items-center gap-1.5 text-left text-[11px] sm:text-[13px] tracking-[0.06em] uppercase hover:opacity-75 transition-opacity focus:outline-none py-2 whitespace-nowrap"
-      aria-label="Scroll to Intro"
-    >
-      <span class="font-bold text-ink">SHERVIN IRANAGHIDEH</span>
-      <span class="text-muted font-normal hidden sm:inline">/</span>
-      <span class="text-ink/85 font-normal hidden md:inline">GRADUATE PORTFOLIO</span>
+  <header class="site-header">
+    <button type="button" class="brand-btn" id="brand-home-btn" aria-label="Scroll to top">
+      <span class="brand-monogram" aria-hidden="true">Sh</span>
+      <span>
+        <span class="brand-text">Shervin Iranaghideh</span>
+        <span class="brand-sub"> / Graduate Portfolio</span>
+      </span>
     </button>
 
-    <!-- Right Navigation + Terracotta Year Badge -->
-    <nav class="flex items-center gap-2.5 sm:gap-5 text-[11px] sm:text-[12px] font-medium tracking-[0.08em] uppercase whitespace-nowrap">
-      <button
-        id="nav-index-btn"
-        type="button"
-        class="hover:text-accent transition-colors py-2 px-1"
-      >
-        INDEX
+    <div class="header-actions">
+      <button type="button" class="header-btn" id="nav-index-btn" aria-label="Open portfolio index">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="14" y2="17" />
+        </svg>
+        <span class="btn-label">Index</span>
       </button>
-      <button
-        type="button"
-        data-scroll-chapter="0"
-        class="hover:text-accent transition-colors py-2 px-1"
-      >
-        ABOUT
+
+      <button type="button" class="header-btn icon-only about-info-btn" id="about-site-btn" aria-label="About this website" aria-expanded="false" aria-controls="about-overlay">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <line x1="12" y1="11" x2="12" y2="16" />
+          <circle cx="12" cy="8" r="0.5" fill="currentColor" />
+        </svg>
       </button>
-      <button
-        type="button"
-        data-scroll-chapter="7"
-        class="hover:text-accent transition-colors py-2 px-1"
-      >
-        CONTACT
+
+      <button type="button" class="header-btn icon-only" id="theme-toggle-btn" aria-label="Switch to dark theme">
+        <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+        </svg>
+        <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
       </button>
-      <span
-        class="inline-flex items-center justify-center bg-accent text-[#F8F6F1] font-semibold text-[11px] tracking-[0.06em] px-2.5 py-1 rounded-[2px]"
-      >
-        2026
-      </span>
-    </nav>
+    </div>
   </header>
 
+  <button type="button" class="back-to-top" id="back-to-top-btn" aria-label="Scroll back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5" />
+      <path d="M6 11l6-6 6 6" />
+    </svg>
+  </button>
+
   <!-- =======================================================================
-       MAIN HORIZONTAL SCROLL VIEWPORT (LEFT -> RIGHT)
+       LEFT-RAIL ICON-MORPHING NAVIGATION (9 SECTIONS)
+       Order: Intro, Research, Work, Teaching, Presentations, Projects, Skills, Coursework, Contact
        ======================================================================= -->
-  <main id="horizontal-viewport" aria-label="Horizontal Portfolio Timeline">
-    <div id="timeline-track">
+  <nav class="rail-nav" id="rail-nav" aria-label="Portfolio sections">
+    <span class="rail-indicator" id="rail-indicator" aria-hidden="true"></span>
 
-      <!-- ===================================================================
-           01 / INTRO: PROFILE, BIO & AREAS OF INTEREST
-           =================================================================== -->
-      <section class="chapter chapter-intro" data-chapter-index="0" data-chapter-label="INTRO" id="chapter-01">
-        <div>
-          <h1 class="chapter-title">
-            01 / INTRO:<br />
-            MACHINE LEARNING,<br />
-            NLP &amp; BIG DATA
-          </h1>
-        </div>
+    <button type="button" class="rail-item is-active" data-target="intro" data-index="0" aria-label="Intro" aria-current="true">
+      <svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle pathLength="1" cx="12" cy="8" r="4" />
+        <path pathLength="1" d="M4 20c0-3.8 3.6-6.5 8-6.5s8 2.7 8 6.5" />
+      </svg>
+      <span class="rail-tooltip">Intro</span>
+    </button>
 
-        <!-- Borderless Editorial Portrait Plate + Nameplate -->
-        <div class="flex-shrink-0">
-          <div class="visual-frame aspect-[16/10] max-h-[168px] sm:max-h-[192px] w-full">
-            <img
-              data-asset-src="images/profile.jpg"
-              src="./images/profile.jpg"
-              alt="Portrait of Shervin Iranaghideh"
-              loading="eager"
-            />
-          </div>
-          <div class="mt-2.5 flex items-baseline justify-between gap-2">
-            <h2 class="text-[15px] sm:text-[16px] font-bold tracking-[-0.015em] text-ink">
-              Shervin Iranaghideh
-            </h2>
-            <span class="text-[10px] font-medium tracking-[0.08em] uppercase text-muted flex-shrink-0">
-              B.SC. CS · SRBIAU
-            </span>
-          </div>
-        </div>
+    <button type="button" class="rail-item" data-target="research" data-index="1" aria-label="Research">
+      <svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path pathLength="1" d="M9 3h6M10 3v5.5L4.8 18a2 2 0 0 0 1.8 3h10.8a2 2 0 0 0 1.8-3L14 8.5V3" />
+        <path pathLength="1" d="M7.5 14h9" />
+      </svg>
+      <span class="rail-tooltip">Research</span>
+    </button>
 
-        <!-- Bio & Three Core Areas of Interest -->
-        <div class="space-y-2.5">
-          <p class="text-[12.5px] sm:text-[13px] leading-[1.52] text-ink/90">
-            Computer Science graduate from Islamic Azad University, Science and Research Branch (SRBIAU), seeking graduate research in intelligent ML/NLP systems and scalable big data architectures.
-          </p>
+    <button type="button" class="rail-item" data-target="work" data-index="2" aria-label="Work Experience">
+      <svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <rect pathLength="1" x="3" y="7" width="18" height="13" rx="2" />
+        <path pathLength="1" d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+        <path pathLength="1" d="M3 12h18" />
+      </svg>
+      <span class="rail-tooltip">Work Experience</span>
+    </button>
 
-          <!-- Three Pillars separated by subtle horizontal hairlines -->
-          <div class="border-t border-hairline/20 divide-y divide-hairline/15 text-[11.5px] sm:text-[12px]">
-            <div class="py-1.5 flex items-baseline justify-between gap-3">
-              <span class="font-semibold uppercase tracking-[0.05em] text-ink flex-shrink-0">ML</span>
-              <span class="text-muted text-right truncate">Intelligent systems learning from data</span>
+    <button type="button" class="rail-item" data-target="teaching" data-index="3" aria-label="Teaching Experience">
+      <svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path pathLength="1" d="M2 10l10-5 10 5-10 5-10-5z" />
+        <path pathLength="1" d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" />
+        <line pathLength="1" x1="22" y1="10" x2="22" y2="16" />
+      </svg>
+      <span class="rail-tooltip">Teaching Experience</span>
+    </button>
+
+    <button type="button" class="rail-item" data-target="presentations" data-index="4" aria-label="Presentations">
+      <svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <line pathLength="1" x1="18" y1="20" x2="18" y2="10" />
+        <line pathLength="1" x1="12" y1="20" x2="12" y2="4" />
+        <line pathLength="1" x1="6" y1="20" x2="6" y2="14" />
+        <line pathLength="1" x1="3" y1="20" x2="21" y2="20" />
+      </svg>
+      <span class="rail-tooltip">Presentations</span>
+    </button>
+
+    <button type="button" class="rail-item" data-target="projects" data-index="5" aria-label="Projects">
+      <svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path pathLength="1" d="M12 3L3 7.5 12 12l9-4.5L12 3z" />
+        <path pathLength="1" d="M3 12l9 4.5 9-4.5" />
+        <path pathLength="1" d="M3 16.5L12 21l9-4.5" />
+      </svg>
+      <span class="rail-tooltip">Projects</span>
+    </button>
+
+    <button type="button" class="rail-item" data-target="skills" data-index="6" aria-label="Skills">
+      <svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <rect pathLength="1" x="7" y="7" width="10" height="10" rx="1.5" />
+        <path pathLength="1" d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4" />
+      </svg>
+      <span class="rail-tooltip">Skills</span>
+    </button>
+
+    <button type="button" class="rail-item" data-target="coursework" data-index="7" aria-label="Coursework">
+      <svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path pathLength="1" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22z" />
+        <path pathLength="1" d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5A2.5 2.5 0 0 1 20 22z" />
+      </svg>
+      <span class="rail-tooltip">Coursework</span>
+    </button>
+
+    <button type="button" class="rail-item" data-target="contact" data-index="8" aria-label="Contact">
+      <svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path pathLength="1" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      </svg>
+      <span class="rail-tooltip">Contact</span>
+    </button>
+  </nav>
+
+  <!-- =======================================================================
+       MAIN CONTENT
+       ======================================================================= -->
+  <main class="page-shell">
+    <div class="content-container">
+
+      <!-- 01 / INTRO -->
+      <section class="section-block" id="intro" data-section="intro">
+        <div class="hero-grid">
+          <div>
+            <span class="section-index">01 / Intro</span>
+            <h1 class="hero-title">Machine Learning, NLP &amp; Big Data</h1>
+            <p class="hero-role">B.S. Computer Science · SRBIAU (2020–2025) · GPA 16.79/20 · TOEFL iBT 101</p>
+            <p class="hero-bio">
+              Computer Science graduate from Islamic Azad University, Science and Research Branch (SRBIAU), seeking graduate research in intelligent ML/NLP systems and scalable big data architectures.
+            </p>
+
+            <div class="pillar-list">
+              <div class="pillar-row">
+                <span class="pillar-key">ML</span>
+                <span class="pillar-val">Intelligent systems learning from data</span>
+              </div>
+              <div class="pillar-row">
+                <span class="pillar-key">NLP</span>
+                <span class="pillar-val">Efficient, domain-specific compact models</span>
+              </div>
+              <div class="pillar-row">
+                <span class="pillar-key">Big Data</span>
+                <span class="pillar-val">Scalable distributed data systems</span>
+              </div>
             </div>
-            <div class="py-1.5 flex items-baseline justify-between gap-3">
-              <span class="font-semibold uppercase tracking-[0.05em] text-ink flex-shrink-0">NLP</span>
-              <span class="text-muted text-right truncate">Efficient, domain-specific compact models</span>
-            </div>
-            <div class="py-1.5 flex items-baseline justify-between gap-3">
-              <span class="font-semibold uppercase tracking-[0.05em] text-ink flex-shrink-0">BIG DATA</span>
-              <span class="text-muted text-right truncate">Scalable distributed data systems</span>
+
+            <div class="cta-row">
+              <a href="#research" class="btn-primary">Explore research</a>
+              <a
+                data-asset-href="pdfs/Shervin-Iranaghideh-CV.pdf"
+                href="./pdfs/Shervin-Iranaghideh-CV.pdf"
+                download
+                class="btn-secondary"
+              >
+                Download CV
+              </a>
             </div>
           </div>
 
-          <!-- Actions -->
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <button type="button" class="editorial-link" data-scroll-chapter="1">
-              <span>EXPLORE RESEARCH</span>
-              <span class="arrow" aria-hidden="true">&rarr;</span>
-            </button>
-            <a
-              data-asset-href="pdfs/Shervin-Iranaghideh-CV.pdf"
-              href="./pdfs/Shervin-Iranaghideh-CV.pdf"
-              download
-              class="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink hover:text-accent transition-colors"
-            >
-              DOWNLOAD CV &darr;
-            </a>
-          </div>
+          <aside class="portrait-card">
+            <div class="portrait-frame">
+              <img
+                data-asset-src="images/profile.jpg"
+                src="./images/profile.jpg"
+                alt="Portrait of Shervin Iranaghideh"
+                loading="eager"
+              />
+            </div>
+            <div class="portrait-meta">
+              <span class="portrait-name">Shervin Iranaghideh</span>
+              <span class="portrait-degree">B.S. CS · 142 Credits</span>
+            </div>
+          </aside>
         </div>
       </section>
 
-      <!-- ===================================================================
-           02 / RESEARCH: NLP FINE-TUNING & OPTIMIZATION (TEXT-ONLY)
-           =================================================================== -->
-      <section class="chapter chapter-research" data-chapter-index="1" data-chapter-label="RESEARCH" id="chapter-02">
-        <div>
-          <h2 class="chapter-title">
-            02 / RESEARCH:<br />
-            EFFICIENT NLP &amp;<br />
-            OPTIMIZATION
-          </h2>
+      <!-- 02 / RESEARCH -->
+      <section class="section-block" id="research" data-section="research">
+        <div class="section-head">
+          <div>
+            <span class="section-index">02 / Research</span>
+            <div class="section-title-row"><h2 class="section-title">NLP &amp; Linear Optimization</h2></div>
+          </div>
+          <p class="section-note">Supervised undergraduate research projects</p>
         </div>
 
-        <div class="divide-y divide-hairline/20 border-t border-hairline/20">
-          <!-- Paper 1 -->
-          <article class="py-3.5 space-y-2">
-            <div class="flex items-center justify-between gap-2 text-[10px] font-semibold tracking-[0.08em] uppercase text-muted">
-              <span>02.1 · NLP FINE-TUNING</span>
-              <span>FALL 2023</span>
+        <div class="entry-list">
+          <article class="entry-card">
+            <div class="entry-meta">
+              <span>02.1 · NLP Fine-Tuning</span>
+              <span>Fall 2023 – 2025</span>
             </div>
-            <h3 class="text-[13.5px] sm:text-[14px] font-bold leading-snug text-ink">
-              DistilBERT vs MiniLM for AG News Topic Classification: Accuracy–Efficiency Trade-offs
+            <h3 class="entry-title">
+              DistilBERT vs. MiniLM for AG News Topic Classification: Accuracy–Efficiency Trade-offs Under Controlled Fine-Tuning
             </h3>
-            <p class="text-[12px] leading-[1.55] text-ink/85">
-              Evaluates the effectiveness and efficiency of fine-tuning compact pretrained transformers on the AG News dataset, comparing <span class="font-medium text-ink">distilbert-base-uncased</span> and <span class="font-medium text-ink">microsoft/MiniLM-L12-H384-uncased</span> under identical training configurations.
+            <p class="entry-body">
+              Benchmarked <strong>distilbert-base-uncased</strong> vs. <strong>microsoft/MiniLM-L12-H384-uncased</strong> on AG News (7,600 test samples) under matched fine-tuning settings (PyTorch, Hugging Face transformers/datasets, FP16, Tesla T4 GPU). Showed MiniLM cut parameters and .safetensors storage by <strong>50.2%</strong> (33.36M / 127.3 MB vs. 66.96M / 255.4 MB) with only a <strong>0.26 pp</strong> accuracy drop (94.41% vs. 94.67%) and <strong>4.1%</strong> faster training (12.89 vs. 13.44 min), attributing the modest speedup to 12-layer sequential depth.
             </p>
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px]">
-              <span class="text-muted">
+            <div class="entry-footer">
+              <span class="section-note">
                 Supervisor:
                 <a
                   href="https://scholar.google.com/citations?user=HjHkaiwAAAAJ&hl=en"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-ink underline decoration-hairline/40 hover:text-accent hover:decoration-accent transition-colors"
-                >
-                  Dr. Tofigh Allahviranloo
-                </a>
+                  class="inline-link"
+                >Dr. Tofigh Allahviranloo</a>
               </span>
-              <a
-                data-asset-href="pdfs/DistilBERT vs MiniLM for AG News Topic Classification_ Accuracy–Efficiency Trade-offs in Fine-Tuning.pdf"
-                href="./pdfs/DistilBERT%20vs%20MiniLM%20for%20AG%20News%20Topic%20Classification_%20Accuracy%E2%80%93Efficiency%20Trade-offs%20in%20Fine-Tuning.pdf"
-                download
-                class="editorial-link"
-              >
-                <span>PDF</span>
-                <span aria-hidden="true">&darr;</span>
-              </a>
+              <div class="entry-links">
+                <a
+                  data-asset-href="pdfs/DistilBERT vs MiniLM for AG News Topic Classification_ Accuracy–Efficiency Trade-offs in Fine-Tuning.pdf"
+                  href="./pdfs/DistilBERT%20vs%20MiniLM%20for%20AG%20News%20Topic%20Classification_%20Accuracy%E2%80%93Efficiency%20Trade-offs%20in%20Fine-Tuning.pdf"
+                  download
+                  class="text-action"
+                >
+                  Download PDF
+                </a>
+              </div>
             </div>
           </article>
 
-          <!-- Paper 2 -->
-          <article class="py-3.5 space-y-2">
-            <div class="flex items-center justify-between gap-2 text-[10px] font-semibold tracking-[0.08em] uppercase text-muted">
-              <span>02.2 · LINEAR OPTIMIZATION</span>
-              <span>SPRING 2023</span>
+          <article class="entry-card">
+            <div class="entry-meta">
+              <span>02.2 · Linear Optimization</span>
+              <span>Spring 2023</span>
             </div>
-            <h3 class="text-[13.5px] sm:text-[14px] font-bold leading-snug text-ink">
-              Multi-commodity Transportation Problems (MCTP)
+            <h3 class="entry-title">
+              Multi-Commodity Transportation (MCTP)
             </h3>
-            <p class="text-[12px] leading-[1.55] text-ink/85">
-              Mathematical modeling and Python SciPy solver for Multi-commodity Transportation Problems, paired with an interactive Gradio web interface deployed live on Hugging Face Spaces.
+            <p class="entry-body">
+              Formulated the Multi-Commodity Transportation Problem (MCTP) as a linear program minimizing shipping cost subject to supply, demand, and route-capacity bounds. Implemented a Python solver with NumPy and <strong>scipy.optimize.linprog</strong> (HiGHS backend) that converts supply, demand, and 3D cost arrays into LP constraint matrices, verified on a 2×2×2 illustrative example, and built a Gradio web UI deployed as an interactive demo on Hugging Face Spaces.
             </p>
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px]">
-              <span class="text-muted">
+            <div class="entry-footer">
+              <span class="section-note">
                 Supervisor:
                 <a
                   href="https://scholar.google.com/citations?user=gc_qn8gAAAAJ&hl=en"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-ink underline decoration-hairline/40 hover:text-accent hover:decoration-accent transition-colors"
-                >
-                  Dr. Farhad Hosseinzadeh Lotfi
-                </a>
+                  class="inline-link"
+                >Dr. Farhad Hosseinzadeh Lotfi</a>
               </span>
-              <div class="flex items-center gap-3.5">
+              <div class="entry-links">
                 <a
                   href="https://huggingface.co/spaces/DearShevin/MCTP_Gradio"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="editorial-link"
+                  class="text-action"
                 >
-                  <span>LIVE DEMO</span>
-                  <span aria-hidden="true">&nearr;</span>
+                  Live demo ↗
                 </a>
                 <a
                   data-asset-href="pdfs/Solving_MCTP.pdf"
                   href="./pdfs/Solving_MCTP.pdf"
                   download
-                  class="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink hover:text-accent transition-colors"
+                  class="text-action"
                 >
-                  PDF &darr;
+                  Download PDF
                 </a>
               </div>
             </div>
@@ -638,1518 +307,347 @@
         </div>
       </section>
 
-      <!-- ===================================================================
-           03 / EXPERIENCE: INDUSTRY & TEACHING ASSISTANTSHIPS
-           =================================================================== -->
-      <section class="chapter chapter-experience" data-chapter-index="2" data-chapter-label="EXPERIENCE" id="chapter-03">
-        <div>
-          <h2 class="chapter-title">
-            03 / EXPERIENCE:<br />
-            ENGINEERING &amp;<br />
-            TEACHING
-          </h2>
+      <!-- 03 / WORK EXPERIENCE -->
+      <section class="section-block" id="work" data-section="work">
+        <div class="section-head">
+          <div>
+            <span class="section-index">03 / Work Experience</span>
+            <div class="section-title-row"><h2 class="section-title">Front-end Design and Development</h2></div>
+          </div>
+          <p class="section-note">Industry roles and production web platforms</p>
         </div>
 
-        <!-- Industry & Academic Chronology (Cardless Hairline Ledger) -->
-        <div class="divide-y divide-hairline/20 border-t border-hairline/20">
-          <!-- Work 1 -->
-          <div class="py-3 space-y-1">
-            <div class="flex items-baseline justify-between gap-2">
-              <h3 class="text-[13px] font-bold text-ink">Front-End Developer · <a
-                      href="https://www.ecb.ir/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="text-accent hover:underline"
-              >ECB.ir</a></h3>
-              <span class="text-[10px] font-semibold uppercase tracking-[0.07em] text-accent flex-shrink-0">SUMMER 2024 — NOW</span>
+        <div class="entry-list">
+          <article class="entry-card">
+            <div class="entry-meta">
+              <span>E-Commerce Brokers of Iran · Tehran</span>
+              <span class="is-current">Jul 2024 — Current</span>
             </div>
-            <p class="text-[12px] leading-[1.5] text-ink/85">
-              Designed and developed user-centric interfaces across high-performance e-commerce sites and feature-rich WordPress &amp; DotNetNuke (DNN) platforms with a focus on scalable, responsive UX.
+            <h3 class="entry-title">
+              Front-end Developer · <a href="https://www.ecb.ir/" target="_blank" rel="noopener noreferrer">ECB.ir</a>
+            </h3>
+            <p class="entry-body">
+              Designed and developed user-centric interfaces for diverse web projects, including a high-performance e-commerce website with back-end functionality for price calculations. Built and customized feature-rich platforms using CMS solutions such as DNN (DotNetNuke), designed blog templates, and authored blog posts for the E-Commerce Brokers of Iran website.
             </p>
-          </div>
+          </article>
 
-          <!-- Work 2 -->
-          <div class="py-3 space-y-1">
-            <div class="flex items-baseline justify-between gap-2">
-              <h3 class="text-[13px] font-bold text-ink">Front-End Designer Intern · <a
-                      href="https://www.ecb.ir/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="text-accent hover:underline"
-              >ECB.ir</a></h3>
-              <span class="text-[10px] font-medium uppercase tracking-[0.07em] text-muted flex-shrink-0">SUMMER 2023</span>
+          <article class="entry-card">
+            <div class="entry-meta">
+              <span>E-Commerce Brokers of Iran · Tehran</span>
+              <span>Jun 2023 — Sep 2023</span>
             </div>
-            <p class="text-[12px] leading-[1.5] text-ink/85">
-              Gained hands-on experience with production engineering workflows, shipping new features inside a collaborative agile codebase.
+            <h3 class="entry-title">
+              Front-end Designer Intern · <a href="https://www.ecb.ir/" target="_blank" rel="noopener noreferrer">ECB.ir</a>
+            </h3>
+            <p class="entry-body">
+              Contributed to various web development projects using HTML, CSS, and JavaScript, working with WordPress and DotNetNuke (DNN), and collaborating within a professional team.
             </p>
-          </div>
+          </article>
+        </div>
+      </section>
 
-          <!-- TA 1 -->
-          <div class="py-3 space-y-1">
-            <div class="flex items-baseline justify-between gap-2">
-              <h3 class="text-[13px] font-bold text-ink">TA · Linear Programming (SRBIAU)</h3>
-              <span class="text-[10px] font-medium uppercase tracking-[0.07em] text-muted flex-shrink-0">FALL 2023</span>
+      <!-- 04 / TEACHING EXPERIENCE -->
+      <section class="section-block" id="teaching" data-section="teaching">
+        <div class="section-head">
+          <div>
+            <span class="section-index">04 / Teaching Experience</span>
+            <div class="section-title-row"><h2 class="section-title">University Assistantships</h2></div>
+          </div>
+          <p class="section-note">Teaching assistant roles at SRBIAU</p>
+        </div>
+
+        <div class="entry-list">
+          <article class="entry-card">
+            <div class="entry-meta">
+              <span>Teaching Assistant · SRBIAU</span>
+              <span>Fall 2023</span>
             </div>
-            <p class="text-[12px] leading-[1.5] text-ink/85">
+            <h3 class="entry-title">TA · Linear Programming (Optimization)</h3>
+            <p class="entry-body">
               Under
-              <a
-                href="https://scholar.google.com/citations?user=gc_qn8gAAAAJ&hl=en"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-accent hover:underline"
-              >Dr. Farhad Hosseinzadeh Lotfi</a>:
-              developed practice problems, provided troubleshooting support, and led weekly 1-hour problem-solving sessions <span class="italic text-muted">(Bazaraa et al.)</span>.
+              <a href="https://scholar.google.com/citations?user=gc_qn8gAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="inline-link">Dr. Farhad Hosseinzadeh Lotfi</a>:
+              conducted 1-hour practice problem-solving sessions, provided troubleshooting support, developed practice problems, and guided students in solving them.
             </p>
-          </div>
+          </article>
 
-          <!-- TA 2 -->
-          <div class="py-3 space-y-1">
-            <div class="flex items-baseline justify-between gap-2">
-              <h3 class="text-[13px] font-bold text-ink">TA · Calculus 1 (SRBIAU)</h3>
-              <span class="text-[10px] font-medium uppercase tracking-[0.07em] text-muted flex-shrink-0">FALL 2023</span>
+          <article class="entry-card">
+            <div class="entry-meta">
+              <span>Teaching Assistant · SRBIAU</span>
+              <span>Fall 2023</span>
             </div>
-            <p class="text-[12px] leading-[1.5] text-ink/85">
+            <h3 class="entry-title">TA · Calculus 1</h3>
+            <p class="entry-body">
               Under
-              <a
-                href="https://scholar.google.com/citations?user=mpbXVNoAAAAJ&hl=en"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-accent hover:underline"
-              >Dr. Somayeh Ghezelahmad</a>:
-              assessed assignments and exams, supported students, and managed the final 45 minutes of each lecture <span class="italic text-muted">(James Stewart, 7th Ed)</span>.
+              <a href="https://scholar.google.com/citations?user=mpbXVNoAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="inline-link">Dr. Somayeh Ghezelahmad</a>:
+              managed the final 45 minutes of each class guiding students in solving problems, assessed student performance by evaluating assignments, quizzes, and exams, and provided troubleshooting support for students.
             </p>
-          </div>
+          </article>
         </div>
       </section>
 
-      <!-- ===================================================================
-           04 / PROJECTS: SELECTED WEB & PYTHON WORKS
-           =================================================================== -->
-      <section class="chapter chapter-projects" data-chapter-index="3" data-chapter-label="PROJECTS" id="chapter-04">
-        <div class="flex items-end justify-between gap-3">
-          <h2 class="chapter-title">
-            04 / PROJECTS:<br />
-            SELECTED<br />
-            WORKS
-          </h2>
-          <span class="text-[10px] font-semibold tracking-[0.08em] uppercase text-muted pb-0.5">
-            CLICK TO INSPECT
-          </span>
+      <!-- 05 / PRESENTATIONS (swapped before Projects & renamed from Talks) -->
+      <section class="section-block" id="presentations" data-section="presentations">
+        <div class="section-head">
+          <div>
+            <span class="section-index">05 / Presentations</span>
+            <div class="section-title-row"><h2 class="section-title">Academic Presentations</h2></div>
+          </div>
+          <p class="section-note">9 slide decks · SRBIAU</p>
         </div>
 
-        <!-- Borderless Numbered Project Visual Grid (04.1 – 04.4) -->
-        <div class="grid grid-cols-2 gap-x-3.5 sm:gap-x-5 gap-y-3.5 sm:gap-y-4" id="archive-grid">
-          <!-- Populated dynamically from PORTFOLIO_DATA -->
-        </div>
-
-        <div class="pt-1 border-t border-hairline/20 flex items-center justify-between gap-2">
-          <span class="text-[11px] text-muted">4 featured web &amp; Python builds</span>
-          <button type="button" class="editorial-link" data-scroll-chapter="4">
-            <span>ACADEMIC TALKS</span>
-            <span class="arrow" aria-hidden="true">&rarr;</span>
-          </button>
-        </div>
+        <div class="presentations-grid" id="presentations-grid"></div>
       </section>
 
-      <!-- ===================================================================
-           05 / TALKS: ACADEMIC PRESENTATIONS (MAIN PAGE LEDGER)
-           =================================================================== -->
-      <section class="chapter chapter-talks" data-chapter-index="4" data-chapter-label="TALKS" id="chapter-05">
-        <div class="flex items-end justify-between gap-3">
-          <h2 class="chapter-title">
-            05 / TALKS:<br />
-            ACADEMIC<br />
-            PRESENTATIONS
-          </h2>
-          <span class="text-[10px] font-semibold tracking-[0.08em] uppercase text-muted pb-0.5">
-            9 SLIDE DECKS · SRBIAU
-          </span>
+      <!-- 06 / PROJECTS (swapped after Presentations) -->
+      <section class="section-block" id="projects" data-section="projects">
+        <div class="section-head">
+          <div>
+            <span class="section-index">06 / Projects</span>
+            <div class="section-title-row"><h2 class="section-title">Selected Works</h2></div>
+          </div>
+          <p class="section-note">Select any build to open its project dossier</p>
         </div>
 
-        <!-- Two-Column Borderless Ledger — Clicking any talk opens its slide-over panel -->
-        <div
-          id="talks-grid"
-          class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-1 border-t border-hairline/20 pt-2"
-        >
-          <!-- Populated dynamically from PORTFOLIO_DATA.presentations -->
-        </div>
-
-        <p class="text-[11px] text-muted pt-1 border-t border-hairline/15">
-          Select any presentation to open its full abstract in the side panel, or click <span class="font-semibold text-accent">PDF &darr;</span> to download directly.
-        </p>
+        <div class="projects-grid" id="projects-grid"></div>
       </section>
 
-      <!-- ===================================================================
-           06 / SKILLS: TECHNICAL STACK & TOOLS
-           =================================================================== -->
-      <section class="chapter chapter-skills" data-chapter-index="5" data-chapter-label="SKILLS" id="chapter-06">
-        <div>
-          <h2 class="chapter-title">
-            06 / SKILLS:<br />
-            LANGUAGES &amp;<br />
-            TECHNICAL STACK
-          </h2>
-        </div>
-
-        <div class="divide-y divide-hairline/20 border-t border-hairline/20">
-          <!-- Category 1 -->
-          <div class="py-3 space-y-1">
-            <div class="flex items-baseline justify-between gap-2">
-              <h3 class="text-[11px] font-bold uppercase tracking-[0.09em] text-accent">
-                06.1 · Programming &amp; Data Science
-              </h3>
-            </div>
-            <p class="text-[12.5px] leading-[1.6] text-ink/90">
-              Python · JavaScript · Java · SQL · Apache Hadoop · LaTeX · PyTorch · TensorFlow · Scikit-Learn · NumPy · Pandas · Matplotlib · C/C++ · spaCy · NLTK · SciPy
-            </p>
-          </div>
-
-          <!-- Category 2 -->
-          <div class="py-3 space-y-1">
-            <h3 class="text-[11px] font-bold uppercase tracking-[0.09em] text-accent">
-              06.2 · Web Development
-            </h3>
-            <p class="text-[12.5px] leading-[1.6] text-ink/90">
-              TypeScript · JavaScript · Next.js · React · DotNetNuke (DNN) · WordPress · HTML · CSS · GSAP
-            </p>
-          </div>
-
-          <!-- Category 3 -->
-          <div class="py-3 space-y-1">
-            <h3 class="text-[11px] font-bold uppercase tracking-[0.09em] text-accent">
-              06.3 · Developer Tools
-            </h3>
-            <p class="text-[12.5px] leading-[1.6] text-ink/90">
-              Git · Docker · Google Colaboratory · Jupyter Notebook · JetBrains IDEs (WebStorm, PyCharm) · Plesk
-            </p>
-          </div>
-
-          <!-- Category 4 -->
-          <div class="py-3 space-y-1">
-            <h3 class="text-[11px] font-bold uppercase tracking-[0.09em] text-accent">
-              06.4 · Design Tools
-            </h3>
-            <p class="text-[12.5px] leading-[1.6] text-ink/90">
-              Figma · Adobe Premiere Pro · Adobe Illustrator
-            </p>
+      <!-- 07 / SKILLS -->
+      <section class="section-block" id="skills" data-section="skills">
+        <div class="section-head">
+          <div>
+            <span class="section-index">07 / Skills</span>
+            <div class="section-title-row"><h2 class="section-title">Languages &amp; Technical Stack</h2></div>
           </div>
         </div>
+
+        <div class="skills-grid" id="skills-grid"></div>
       </section>
 
-      <!-- ===================================================================
-           07 / COURSEWORK: CS CURRICULUM & SYLLABI DOWNLOAD
-           =================================================================== -->
-      <section class="chapter chapter-coursework" data-chapter-index="6" data-chapter-label="COURSEWORK" id="chapter-07">
-        <div>
-          <h2 class="chapter-title">
-            07 / COURSEWORK:<br />
-            RELEVANT<br />
-            CS CURRICULUM
-          </h2>
+      <!-- 08 / COURSEWORK -->
+      <section class="section-block" id="coursework" data-section="coursework">
+        <div class="section-head">
+          <div>
+            <span class="section-index">08 / Coursework</span>
+            <div class="section-title-row"><h2 class="section-title">Relevant CS Curriculum</h2></div>
+          </div>
+          <p class="section-note">16 courses with grades (out of 20)</p>
         </div>
 
-        <!-- 12 Relevant CS Courses in Borderless Two-Column Grid -->
-        <div
-          id="courses-grid"
-          class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2 border-t border-hairline/20 pt-3 text-[12px]"
-        >
-          <!-- Populated dynamically from PORTFOLIO_DATA.courses -->
-        </div>
+        <div class="courses-grid" id="courses-grid"></div>
 
-        <!-- Dedicated Download Syllabi Button at Bottom -->
-        <div class="mt-auto pt-3 border-t border-hairline/20 flex flex-wrap items-center justify-between gap-3">
-          <span class="text-[11px] text-muted">
-            Combined B.Sc. course syllabi (SRBIAU)
-          </span>
+        <div class="syllabi-bar">
+          <span class="section-note">Combined B.Sc. course syllabi (SRBIAU)</span>
           <a
             data-asset-href="pdfs/Syllabi.pdf"
             href="./pdfs/Syllabi.pdf"
             download
-            class="inline-flex items-center gap-2 bg-accent hover:bg-accentHover text-[#F8F6F1] text-[11px] font-semibold uppercase tracking-[0.09em] px-4 py-2 rounded-[3px] transition-colors"
+            class="btn-primary"
           >
-            <span>DOWNLOAD SYLLABI</span>
-            <span aria-hidden="true">&darr;</span>
+            Download syllabi
           </a>
         </div>
       </section>
 
-      <!-- ===================================================================
-           08 / CONTACT: DIRECT CHANNELS & STATIC COMPOSER
-           =================================================================== -->
-      <section class="chapter chapter-contact" data-chapter-index="7" data-chapter-label="CONTACT" id="chapter-08">
-        <div>
-          <h2 class="chapter-title">
-            08 / CONTACT:<br />
-            COLLABORATION &amp;<br />
-            INQUIRIES
-          </h2>
-        </div>
-
-        <!-- Direct Details (Borderless Hairline List) -->
-        <div class="divide-y divide-hairline/20 border-t border-hairline/20 text-[12px]">
-          <div class="py-2.5 flex items-center justify-between gap-3">
-            <div>
-              <div class="text-[10px] font-semibold uppercase tracking-[0.08em] text-muted">EMAIL</div>
-              <a
-                href="mailto:sherviniranaghideh@gmail.com"
-                class="font-medium text-ink hover:text-accent transition-colors break-all"
-              >
-                sherviniranaghideh@gmail.com
-              </a>
-            </div>
-            <button
-              type="button"
-              id="copy-email-btn"
-              class="text-[10px] font-bold uppercase tracking-[0.08em] text-accent hover:text-accentHover transition-colors flex-shrink-0 py-1 px-2"
-            >
-              COPY
-            </button>
-          </div>
-
-          <div class="py-2.5 flex items-center justify-between gap-3">
-            <div>
-              <div class="text-[10px] font-semibold uppercase tracking-[0.08em] text-muted">GITHUB</div>
-              <a
-                href="https://github.com/dearshervin"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="font-medium text-ink hover:text-accent transition-colors"
-              >
-                github.com/dearshervin
-              </a>
-            </div>
-            <a
-              href="https://github.com/dearshervin"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-[10px] font-bold uppercase tracking-[0.08em] text-ink hover:text-accent transition-colors flex-shrink-0 py-1 px-2"
-            >
-              OPEN &nearr;
-            </a>
-          </div>
-
-          <div class="py-2.5 flex items-center justify-between gap-3">
-            <div>
-              <div class="text-[10px] font-semibold uppercase tracking-[0.08em] text-muted">CURRICULUM VITAE</div>
-              <span class="font-medium text-ink">Shervin-Iranaghideh-CV.pdf</span>
-            </div>
-            <a
-              data-asset-href="pdfs/Shervin-Iranaghideh-CV.pdf"
-              href="./pdfs/Shervin-Iranaghideh-CV.pdf"
-              download
-              class="text-[10px] font-bold uppercase tracking-[0.08em] text-accent hover:text-accentHover transition-colors flex-shrink-0 py-1 px-2"
-            >
-              PDF &darr;
-            </a>
+      <!-- 09 / CONTACT -->
+      <section class="section-block" id="contact" data-section="contact">
+        <div class="section-head">
+          <div>
+            <span class="section-index">09 / Contact</span>
+            <h2 class="section-title">Collaboration &amp; Inquiries</h2>
           </div>
         </div>
 
-        <!-- Static-Friendly Cardless Message Composer (Mailto Dispatch) -->
-        <form id="static-contact-form" class="space-y-2.5 pt-1">
-          <div class="text-[10px] font-semibold uppercase tracking-[0.09em] text-muted">
-            SEND A MESSAGE
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="channel-row">
+              <div>
+                <div class="channel-label">Email</div>
+                <a href="mailto:sherviniranaghideh@gmail.com" class="channel-value">sherviniranaghideh@gmail.com</a>
+              </div>
+              <button type="button" class="text-action" id="copy-email-btn">Copy</button>
+            </div>
+
+            <div class="channel-row">
+              <div>
+                <div class="channel-label">GitHub</div>
+                <a href="https://github.com/dearshervin" target="_blank" rel="noopener noreferrer" class="channel-value">github.com/dearshervin</a>
+              </div>
+              <a href="https://github.com/dearshervin" target="_blank" rel="noopener noreferrer" class="text-action">Open ↗</a>
+            </div>
+
+            <div class="channel-row">
+              <div>
+                <div class="channel-label">Phone</div>
+                <a href="tel:+989938064299" class="channel-value">(+98) 993-806-4299</a>
+              </div>
+              <a href="tel:+989938064299" class="text-action">Call ↗</a>
+            </div>
+
+            <div class="channel-row">
+              <div>
+                <div class="channel-label">Curriculum Vitae</div>
+                <span class="channel-value">Shervin-Iranaghideh-CV.pdf</span>
+              </div>
+              <a data-asset-href="pdfs/Shervin-Iranaghideh-CV.pdf" href="./pdfs/Shervin-Iranaghideh-CV.pdf" download class="text-action">PDF ↓</a>
+            </div>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-4">
-            <input
-              type="text"
-              id="contact-name"
-              name="name"
-              required
-              placeholder="Your name"
-              class="editorial-input"
-            />
-            <input
-              type="email"
-              id="contact-email"
-              name="email"
-              required
-              placeholder="Your email"
-              class="editorial-input"
-            />
-          </div>
-          <input
-            type="text"
-            id="contact-subject"
-            name="subject"
-            placeholder="Subject (e.g., Graduate Research Opportunity)"
-            class="editorial-input"
-          />
-          <textarea
-            id="contact-message"
-            name="message"
-            rows="2"
-            required
-            placeholder="Write your message..."
-            class="editorial-input resize-none"
-          ></textarea>
-          <div class="flex items-center justify-between gap-3 pt-1">
-            <span class="text-[10.5px] text-muted">Opens in your default mail client</span>
-            <button
-              type="submit"
-              class="inline-flex items-center gap-2 bg-accent hover:bg-accentHover text-[#F8F6F1] text-[11px] font-semibold uppercase tracking-[0.09em] px-4 py-2 rounded-[3px] transition-colors"
-            >
-              <span>COMPOSE EMAIL</span>
-              <span aria-hidden="true">&rarr;</span>
-            </button>
-          </div>
-        </form>
+
+          <form class="form-card" id="static-contact-form" novalidate>
+            <div class="field-row-2">
+              <div class="field-group">
+                <label class="field-label" for="contact-name">Name</label>
+                <input type="text" id="contact-name" name="name" required placeholder="Your name" class="field-input" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="contact-email">Email</label>
+                <input type="email" id="contact-email" name="email" required placeholder="Your email" class="field-input" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="contact-subject">Subject</label>
+              <input type="text" id="contact-subject" name="subject" placeholder="Graduate Research Opportunity" class="field-input" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="contact-message">Message</label>
+              <textarea id="contact-message" name="message" rows="3" required placeholder="Write your message..." class="field-input"></textarea>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+              <span class="section-note">Opens in your default mail client</span>
+              <button type="submit" class="btn-primary">Compose email</button>
+            </div>
+          </form>
+        </div>
+
+        <footer class="site-footer">
+          <span>© Shervin Iranaghideh</span>
+        </footer>
       </section>
 
     </div>
   </main>
 
   <!-- =======================================================================
-       BOTTOM FIXED TIMELINE SCRUBBER & PROGRESS INDICATOR
+       SLIDE-OVER DRAWER (INDEX, PRESENTATION ABSTRACT, PROJECT DOSSIER)
        ======================================================================= -->
-  <footer
-    class="fixed bottom-0 left-0 right-0 z-30 bg-canvas/95 backdrop-blur-sm px-4 sm:px-8 lg:px-10 flex flex-col justify-center"
-    style="height: var(--footer-h);"
-  >
-    <!-- Mobile Active Section Readout -->
-    <div class="flex sm:hidden items-center justify-between text-[10px] tracking-[0.08em] uppercase mb-0.5">
-      <span id="mobile-active-label" class="font-bold text-accent">01 / INTRO</span>
-      <button
-        type="button"
-        id="mobile-next-btn"
-        class="text-muted hover:text-accent font-medium transition-colors"
-      >
-        SWIPE OR NEXT &rarr;
-      </button>
-    </div>
-
-    <!-- Interactive Scrubbing Bar -->
-    <div
-      id="timeline-scrubber"
-      class="timeline-track-zone w-full"
-      role="slider"
-      aria-label="Horizontal reading progress"
-      aria-valuemin="0"
-      aria-valuemax="100"
-      aria-valuenow="0"
-      tabindex="0"
-    >
-      <div class="timeline-base-line"></div>
-      <div id="timeline-progress-fill" class="timeline-progress-fill"></div>
-      <div id="timeline-ticks-layer" class="absolute inset-0 pointer-events-none"></div>
-    </div>
-
-    <!-- Chapter Labels (Aligned 1-to-1 with Scrubber Ticks) & Scroll Prompt -->
-    <div class="relative w-full h-7 sm:h-8 mt-0.5">
-      <div id="timeline-labels" class="relative w-full h-full">
-        <!-- Populated dynamically at exact tick coordinates -->
+  <div class="drawer" id="editorial-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawer-kicker">
+    <div class="drawer-backdrop" id="editorial-drawer-backdrop"></div>
+    <aside class="drawer-panel">
+      <div class="drawer-head">
+        <span class="drawer-kicker" id="drawer-kicker">Index</span>
+        <button type="button" class="header-btn" id="drawer-close-btn">Close</button>
       </div>
-
-      <button
-        type="button"
-        id="scroll-prompt-btn"
-        class="hidden lg:inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.1em] uppercase text-ink hover:text-accent transition-colors absolute right-0 top-0.5 py-1"
-      >
-        <span id="scroll-prompt-text">SCROLL TO EXPLORE</span>
-        <span id="scroll-prompt-arrow" class="text-accent text-sm leading-none">&rarr;</span>
-      </button>
-    </div>
-  </footer>
-
-  <!-- =======================================================================
-       SLIDE-OVER EDITORIAL DRAWER (INDEX, PROJECT DOSSIER, TALK ABSTRACT)
-       ======================================================================= -->
-  <div
-    id="editorial-drawer"
-    class="fixed inset-0 z-50 is-closed"
-    aria-hidden="true"
-    role="dialog"
-    aria-modal="true"
-  >
-    <!-- Backdrop -->
-    <div
-      id="editorial-drawer-backdrop"
-      class="absolute inset-0 bg-ink/30 backdrop-blur-[2px]"
-    ></div>
-
-    <!-- Panel -->
-    <aside
-      id="editorial-drawer-panel"
-      class="absolute top-0 right-0 bottom-0 w-full max-w-lg bg-canvas border-l border-hairline/30 flex flex-col"
-    >
-      <div class="flex items-center justify-between px-6 py-4 border-b border-hairline/25">
-        <span
-          id="drawer-kicker"
-          class="text-[11px] font-bold tracking-[0.1em] uppercase text-accent"
-        >
-          INDEX
-        </span>
-        <button
-          id="drawer-close-btn"
-          type="button"
-          class="text-[11px] font-semibold tracking-[0.09em] uppercase text-ink hover:text-accent transition-colors py-1 px-2"
-        >
-          CLOSE &times;
-        </button>
-      </div>
-
-      <div id="drawer-content" class="flex-1 overflow-y-auto px-6 py-6 space-y-5">
-        <!-- Dynamically injected -->
-      </div>
+      <div class="drawer-body" id="drawer-content"></div>
     </aside>
   </div>
 
   <!-- =======================================================================
-       SUBTLE TOAST FEEDBACK BANNER (NO alert() EVER)
+       MORPHING "ABOUT THIS WEBSITE" LAYER (other-icons PNG constellation)
        ======================================================================= -->
-  <div
-    id="toast-banner"
-    class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-ink text-[#F8F6F1] text-[11px] font-medium tracking-[0.06em] uppercase px-4 py-2.5 rounded-[3px] is-hidden"
-    role="status"
-    aria-live="polite"
-  >
-    Copied to clipboard
+  <div class="ov-reveal-ring" id="ov-reveal-ring" aria-hidden="true"></div>
+  <div class="about-overlay" id="about-overlay" role="dialog" aria-modal="true" aria-label="About this website" aria-hidden="true">
+    <div class="doodle-constellation" id="doodle-constellation" aria-hidden="true"></div>
+
+    <button type="button" class="ov-close-btn" id="about-overlay-close" aria-label="Close about overlay">&times;</button>
+
+    <p class="ov-heading">
+      <span class="ov-heading-underline">About this Website</span>
+    </p>
+
+    <div class="ov-body">
+      <div class="ov-speech-wrap">
+        <div class="ov-about-card">
+          <p class="ov-about-text">
+            I started coding a legacy version of this website back on July 30, 2023, in which I wanted to showcase my academic and professional progress. The version you are looking at right now is a rebuilt updated version with the original structure and some other improvements done with help of AI.
+          </p>
+          <p class="ov-made-with">
+            <span>Made with love</span>
+            <img class="ov-heart-png" src="data:image/png;base64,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" alt="heart" />
+          </p>
+        </div>
+      </div>
+
+      <div class="ov-links-col">
+        <!-- 1. Email -->
+        <a href="mailto:sherviniranaghideh@gmail.com" class="ov-morph-btn" data-ov-action="copy" data-ov-copy="sherviniranaghideh@gmail.com" aria-expanded="false">
+          <span class="ov-icon-shell" aria-hidden="true"><img src="data:image/png;base64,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" alt="" /></span>
+          <span class="ov-btn-content">
+            <span class="ov-btn-inner">
+              <span class="ov-btn-meta">
+                <span class="ov-btn-label">Email</span>
+                <span class="ov-btn-handle">sherviniranaghideh@gmail.com</span>
+              </span>
+              <span class="ov-action-pill" data-ov-pill="copy">Copy</span>
+            </span>
+          </span>
+        </a>
+
+        <!-- 2. GitHub -->
+        <a href="https://github.com/dearshervin" target="_blank" rel="noopener noreferrer" class="ov-morph-btn" aria-expanded="false">
+          <span class="ov-icon-shell" aria-hidden="true"><img src="data:image/png;base64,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" alt="" /></span>
+          <span class="ov-btn-content">
+            <span class="ov-btn-inner">
+              <span class="ov-btn-meta">
+                <span class="ov-btn-label">GitHub</span>
+                <span class="ov-btn-handle">@dearshervin</span>
+              </span>
+              <span class="ov-action-pill" data-ov-pill="open">Open ↗</span>
+            </span>
+          </span>
+        </a>
+
+        <!-- 3. Telegram -->
+        <a href="https://t.me/DearShervin" target="_blank" rel="noopener noreferrer" class="ov-morph-btn" aria-expanded="false">
+          <span class="ov-icon-shell" aria-hidden="true"><img src="data:image/png;base64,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" alt="" /></span>
+          <span class="ov-btn-content">
+            <span class="ov-btn-inner">
+              <span class="ov-btn-meta">
+                <span class="ov-btn-label">Telegram</span>
+                <span class="ov-btn-handle">@DearShervin</span>
+              </span>
+              <span class="ov-action-pill" data-ov-pill="open">Open ↗</span>
+            </span>
+          </span>
+        </a>
+
+        <!-- 4. WhatsApp -->
+        <a href="https://wa.me/989938064299" target="_blank" rel="noopener noreferrer" class="ov-morph-btn" aria-expanded="false">
+          <span class="ov-icon-shell" aria-hidden="true"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAQRElEQVR42u2deZBcRR3HP29mIAkJUQhXMEFQSQgFAZWKgqCgAkqJIpcUKBTKVUrEE8SzQEFjqRQRD6BQMUgVImAMeGABQQQqBjkjEJBLwHAEQgipHLvzxj/692N+29vd82Z2Zmcm2FWvdnd2Xr/u7+/+9a/7ZXS3ZUAZqAFV73/bANOAXYAZwJuAKcBmwOuAMcBG8t0BYB2wElgBPAU8CjwALAEeAp7x+i/L86vy/K4B0I1WMpPXtiWwJ/BeYA9gJ2BSm573AvAgsBi4CbgdeN4jRg3I2cBb2SP6VsBxwB+Ec2uBa1Cuqly5XP739HP9nt4X6nOFPPM4GYMvkRs88O8CLhYutMBURZ0MRkBu9cqlzwGjcvR6Xsay14ZIiJJc2g4G/hrh8LwBgJarByKXlZa8AEF8Cblexhgbf99xvbYDgIUeAAMJkKoJjm3mshJVTRDDH8tCGbO2Sj8Z4ZKZyAzgbOBw+Z9OMiTeqsPLgXGtAZ4DlonKWA68IsAh3tAEYAsx5pNFt4/z+lGixDi7Ks/W/10JfFMMeCZXTxvqiiHCGcAqj6NjqsCXhMeA3wKnAfsBU8XtLNrGyD37AZ+Tvh4r+OyaJzGrgNMNUSq9CHxmBjYDuNmbTEzs7Wf3AN8RA71Jg7ihErnKCaneRPo+R55lnz2QIIT+frPMTYmQ9RL4OphjJRiKTSr3JvUy8Atg34BKKBtQS01OWNWI7cNXk/sCv5QxWMDzBLOslDnSwpg65uXohM9rwPX2s+XAucAOARVW7tDErPTYtoOMZXkT4/+RGWPXvCTlqk0lqElxkA5+LfADYFuvn/Ioc1NmnqttWxnb2oJzmS9zpxsxQ9lEsotkQOsbcM0fgZket/eCj13ypGKmjDUlDTrXRSaSLo+22tkWuM/o+1rAsKmeP9EDvmcMWMSRQMb8coH53WckujRa4G8lWcbY4JRr/mm4vl+iSjvOmTKHmCTo3JcYSSh1kkMyCXgWR8C3OvIiEwhV6L+mYx4nc4nZBcVgsWCTdULCM+MOXpcAX4OXr0ZSEv2cTvmaCSpjRLjOuL9ZJ7jh/IjBteCf3OO6fiS24eQEERST89st9RUTZDVSOx/rY5VTFIejCqijY9uFgxqU6cDqAOVtlHiiSYxtqE3ndlIk2ldNsFowG5FRtpHjoognoOCf+RoA3yfCVyMaYdDECCOK7FV8zow8SP++8DUEvk+ECxtgc2arqkgTTdNwuXhf3ymV78Klflulsk0JjHY6oh1e4RjBwNcOahfXCIZZs6pI3a8Fic5XUU/PNutqlhP39AshdPwzBIsYky5oFiP94oERva9/H9+CePmcsAUuR/8BYJYEMnQ7y9iCmj6+AVYHNkMEDcUXBzrV3//UAvj24e8BrmBoCrgG/Ae3hDm+j4I4xeBPCbwWF03F6IQPiaiequi1HZvUa2WTwLs8EsRZ8b0L2LVPYgq1lzsKNtWIKjqkCFMpoLcxfPVKf5/TJDD6wL2AJxm6RhzKt2tEuRx4Z58QQcc3JyIFuWCaVK0K1D4GJL/qbDmuXLAo9+t3ZlFfoA9lT2PZ1JVyb6+rI5WCSYKRX72nWO6Tmot++JsAUPr7t5rgSCXS5qLbQ0bKFkjlESIswxXm9rphVky+lcDvshgB1O3bhvoiRO5x/0pg6ya4Xx9yQSKBV2vwmRLhX8BEemQhvIEUbC1Y5R6GNYMh/jwqXo5jMBHxlgtyP8AbEjkkFc0fA5/AFV75qs8+/8o+yLKWExHyoJczq4R09fUB46uUnEXxolXt/JTAQLS/Z8Ud1bYLroY/RASVnlN73ChrEDkrYAdUzV7vq1P9ZbJwq8+h6hY2s9KjRJrH8CIsLR//oHxnY7kA3oErOQxJzKCMr6XQfpTTFJlJUVQ9TFcL1q9ir9z0sYT6+XqTnKfg3Oz1qYNZEkg7aN8HR1K92se1PW6QdR5fT6ihIesmesPFCXXx1iZdwczEE/bB+vPGCIiaZfxmg1TvPj3smuqY3hpQQzqfiy0BVGTu8bhUfz5sgGlWBf05IgGPG7WTeYRThvhLQiKv7GECZIaZHo5geo+v0qdQrwjLvcle2sJkFcS5ERtQA94XMerqzk2VGCAP2KQnqFdLZz0sBZd6WOo81grmQ5Ycx8gX/AndPoKJ/i1gvHVH4umGKAT+rzsdbU2+9jOeeAV1L0nB7YHPc8F6uiXAzvIzD1Dxbg+YIk13P96A26FYMveX5TkHAHtT35RhB1nG1Zvu5f1f+3hZvIlebTUPOzu/3GKuBJgW6CCT/M2jAeIUGUAFtxvxMoZvSdUBfjsgujlwKPAh0f+lwOAXSWxQpot7fBNNx/moYJgFxjkE8/kRY/ngCNw91eXbCbfmEbfyowZ8tR0/pL7xLlSB0Q8JOsXgQQ9TW139KrjbeLpLqfW0TLzUIheUJBH3i4AUZCa9PdZ7/r+FGBqQafBWAc4C/iHgV3sc/FwwtJhmHuZUgKUelZTTLh8hp6kUTBG9HVusONu4bhnwejMme30vEMD1alPMLvcwVYyXqsS/XqgUckHntiH3ogP5RiTQG8Sd87CL96wpwCXAvbhto0f2QUo65oqHXNGnBXu2NJlInwDntoEAmrcZLwFY7iXb7Lqp3ROWSnH0EwHOjRDgOWDLkoh9rKhqXZtcskwM8RcCHkFZiLCHqCK7j7fsuab5CJmgG2prfeTzjYBKyVCkkxxXFQCvFv/eN6AVIcKZwEHG/awaglVbVH+Zx3kdKR8vEBMEGaMkYfGayBcmtnkgGTAbeInhu841WPs1bufioBfAtRKJqqqbDLwFd9aQVYGjQYiNI58PAoMlUTNrI9Qa3+bgRN3S2cZN8922ScA1uB2ItRak0Kq4kyRoWwrcLz8XiEEf5xGiU21CQjWt14n/K+KG/q4DAY8ap9Div/372hZ0t91GtYB05cUDwAlmPO2WBu33sogb+pC1vTcRztsv7kDGUQ3qpobwsbL3eU2Ak5nvXUt9KdMe8hQ6pmYx7pQu2sxsdpk3lGVYbL/8ywiV/mvUUDuJoJPchfCivR3LRWZCpQJ9flbuW0fjo2wsIebS/pLILKBd/JU9YPgKlI0HduyQD66TPJT42RI6nl814FCrev5rUhexE1B8Qujn95o800hjH8SerYjEWD+xNxxFfP3ysA4mvnSSXyS+217HdLUxaJWIuE9neC1OLRD45YnnrAGOHiERFKs9AmPR53ze3rAz8XqcOW3giCJE+H4BItwBvNncl3kcNxFXGliVfgbNvb+hXqlQ5ECOz4yA8XROnwwwtuJ8oL1hDPXyQV9X3dzhNIBdB/5pASI8R73S2AKkP08N3Hu1iT5PETUV225abYP0xwodcjO/7f0JXOcBr19+hfpZCFkHiaDj+FnCJlgO/b5JY1cYWit0hBi5m3And23keVLbAD9PSIMS5jnJlTW7+13n4xtg/Xm/HY9S60sJO3Akww+z6CQRfkj6yBidyJ24HTaW80oFuVMdgGWkSyJPa1IFl4yHV43o/0ttnzrp3RM3XNZBQxwjwlca6GvrMs8VTrUqVbOqoVpSy0xTgVsCRFAJvKbJuWu/X04w9JCN3LaO5SHC5XQvaO56FHInlghHkN5XYBnmSUlxjPXAyAqANVbUQh6wgbc2OW9bERFS6Wtxy7RD7Kp/FkSIakeNghoKgbM79aKxmC9vJWSJeB9jPUNdTjgA43C1RiEn5PomnBDV6zOJ75oMOjU6uL0jfnMNd+JtJ72hFBEm4NaVawlp8Ku6HxD9vXWgTyWIFnedQrgKL8edD1fUBuh3ziO+SWN2rL9M1NBSwluUBiReGO1zle2zjsQVbNUi0W4oxfC8uLd7R9TI7qJiq5Hgbf+CNkA9pc2on4ntB4WrxeYEGbnIFpsLmzRInbALk03uqlGKwTfed+KqKg7GlcefJWsTocg5x1VnjCnohvpRfaim9aoUfkqRHSSR5W+xySUmmNIFVRSShv2p72VOEaLROdW1RA7q0wXVj8Ygm1Iv5akGpOmARgys/7gqIQWdTk00Iw0Vyek/XIAQocO8UwnAu3GrWaUmuP9rxLep3lWkL53YOyNUzHFnMI8dJZe0qDRsKmnohyh2NnTsUvBXUS+TaSTpCuobcJvwYrVPxxRlXH3gjZ5noWpohRiabhMgRIjxIhGLKP6OgtxL2q3Elc4XtXUK6BUJ7l8iDk6pmQntb7higPr+gYVdtAFFEnra3i8R/AsJA+0T5Fbqx2yWm8Dqo6QP62g6qafgzvU6fArYjd7dJBdykSfjtobON3kfe70kwdYxRqLLBTHSjSTPJ1TPwlSfWYPJqOV+l+TZf4vbXhoqt+61phO29UQTxcvbQtzLl3Al5M94wOYFCZ1LxvXd1Guf8DyrWWKAWyomzhLS0S8tK5AlbbZYS6sZvku6smNOO+Im+8KEfj8H1L5XoNVj0kInJ8aOVxhHfx3F1vNNwT+M8HqF9aje3qcao+fB318yBanTc0/rUspmg2zWxT1c3PE8EUHP63KmYINqthjsZMJlLhb8WyVL8H+934ZWMRJwDo1PTl/KKLxD4LWiclR3b8fQ2s4Y+E9QfyFRudcn16unXvnpjEOo1w+lXmHyOPWDunsS/FIkEOqVuMIHfiquFrVIRcZS6ufZlfsB9C1kwJlHiFIXx2jTFKdTP0w2pO/tZvG/U9/rW+4l0H2u3h6XDFsgk1uHW+yYjTtRMZQyyEaRMTYXv/2RBlxvCTKP+ppIuZuiW474uzvhXqJ5A/Vj0ELX07jN17slUiAjOZm9ZNIofttVnv0UxSunB3BrvnTL20mBvjvupQa3Mby41i6I2JczW+66RVTAzARXWUBbeaHnTriVsxsZXvsUqzdSgiyhXgY5qn5+6LV/qrv3FB/5rgjXFHlTduidNPfjdsmfgEvnTmph3BOFy4/GnV16J+GsZU66oqKKq1Wd0IkIN0XFUD59nID+Ydw6wQzvnsGEq6nghhZzbP48NMEXxSVchitBXCGqTU9h2Ri3LjwJV4g1FbdGu1Wgr9QY/RdOL8QdvnerwaQ6Wlyv7XW4s3suwi1ehDg49g53f7210ZKgrX4eoHE5SZFrsOAYrQq6F/i4x4zZaAGvD/qIWPunCZd2pN7RPhgJXhaJB9SKqrLvmU9dgwmwG43xTuBTDD1QcFQNrSafLm0RdN99W4c7N+4Mhr5T8iBc7dGaJrm11csS0B/jWtx68Uc8O9e1V9TqrsX1DVRADPRVuCMnZzP8KDRfjKfhNobcEiBGzeN4y9mpqxq4L/Q62tvE65oewKErEboavwsSKiQmCS8CvxfxfWMk1C95XpUv2m/GvYtlHq6yeX0bJWAQVz13BW4pcXpA8rsCfMjjWCaDWe95KCUvP/6seAnzcZUBzwRUmd2dbj2eqve9qkSij+AKb0uSspgh187i2Wwlns446sfsZIZhVuNO5npWkmQPi//+gDgQAwH3WsfYtWjWgqYni9xB/YBp2x6VIGaBqI0VCdBbtT+NjqbZxBBAK5cHhGFWG1UWU7NZt0FvBALA2wTg1bjtq5eI4ZwQSRdkHWAMP+otNTkP/96eXKH6H2YYeVne3wYZAAAAAElFTkSuQmCC" alt="" /></span>
+          <span class="ov-btn-content">
+            <span class="ov-btn-inner">
+              <span class="ov-btn-meta">
+                <span class="ov-btn-label">WhatsApp</span>
+                <span class="ov-btn-handle">(+98) 993-806-4299</span>
+              </span>
+              <span class="ov-action-pill" data-ov-pill="open">Chat ↗</span>
+            </span>
+          </span>
+        </a>
+
+        <!-- 5. CV PDF -->
+        <a data-asset-href="pdfs/Shervin-Iranaghideh-CV.pdf" href="./pdfs/Shervin-Iranaghideh-CV.pdf" download class="ov-morph-btn" aria-expanded="false">
+          <span class="ov-icon-shell" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/><circle cx="9.5" cy="9.5" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+          <span class="ov-btn-content">
+            <span class="ov-btn-inner">
+              <span class="ov-btn-meta">
+                <span class="ov-btn-label">Curriculum Vitae</span>
+                <span class="ov-btn-handle">Shervin-Iranaghideh-CV.pdf</span>
+              </span>
+              <span class="ov-action-pill" data-ov-pill="open">PDF ↓</span>
+            </span>
+          </span>
+        </a>
+      </div>
+
+      <p class="ov-helper">Click any icon pill to expand its link • Tap any doodle to light it up</p>
+    </div>
   </div>
 
-  <!-- =======================================================================
-       INTERACTION ENGINE & PORTFOLIO DATA
-       ======================================================================= -->
-  <script>
-    (function () {
-      'use strict';
+  <!-- TOAST -->
+  <div class="toast is-hidden" id="toast-banner" role="status" aria-live="polite">Copied</div>
 
-      // -----------------------------------------------------------------------
-      // 1. Portfolio Data Registry (Shervin Iranaghideh)
-      // -----------------------------------------------------------------------
-      const REMOTE_BASE = 'https://dearshervin.github.io/';
-
-      const PORTFOLIO_DATA = {
-        chapters: [
-          { code: '01', label: 'INTRO', title: 'Intro: Machine Learning, NLP & Big Data' },
-          { code: '02', label: 'RESEARCH', title: 'Research: Efficient NLP & Optimization' },
-          { code: '03', label: 'EXPERIENCE', title: 'Experience: Engineering & Teaching' },
-          { code: '04', label: 'PROJECTS', title: 'Projects: Selected Web & Python Works' },
-          { code: '05', label: 'TALKS', title: 'Talks: Academic Presentations (SRBIAU)' },
-          { code: '06', label: 'SKILLS', title: 'Skills: Languages & Technical Stack' },
-          { code: '07', label: 'COURSEWORK', title: 'Coursework: Relevant CS Curriculum' },
-          { code: '08', label: 'CONTACT', title: 'Contact: Collaboration & Inquiries' },
-        ],
-
-        projects: [
-          {
-            code: '04.1',
-            title: 'PDFCHAP.com',
-            category: 'Web Application & E-Commerce',
-            image: 'images/www.pdfchap.com.jpg',
-            fallbackText: 'PDFCHAP.com',
-            tags: ['Web Design', 'DotNetNuke (DNN)', '.NET', 'jQuery', 'CMS'],
-            liveUrl: 'https://www.pdfchap.com/',
-            description:
-              'Designed and developed a modern, responsive website for a client. Focused on creating an intuitive user experience and a clean aesthetic aligned with the company brand identity, plus custom dynamic pricing calculations for the checkout workflow.',
-          },
-          {
-            code: '04.2',
-            title: 'ECB.ir',
-            category: 'Editorial & Learning Platform',
-            image: 'images/www.ecb.ir.jpg',
-            fallbackText: 'ECB.ir',
-            tags: ['DNN', 'jQuery', 'CMS', 'UI/UX', '.NET'],
-            liveUrl: 'https://www.ecb.ir/',
-            description:
-              'Contributed extensively across the News, Blogs, and Learn sections of ECB.ir—designing modular page layouts, improving readability and responsiveness, and authoring educational Learn posts and technical articles.',
-          },
-          {
-            code: '04.3',
-            title: 'ZANDPERFUMES.com',
-            category: 'E-Commerce Storefront',
-            image: 'images/www.zandperfumes.com.jpg',
-            fallbackText: 'ZANDPERFUMES',
-            tags: ['Web Design', 'WordPress', 'jQuery', 'CMS'],
-            liveUrl: 'https://www.zandperfumes.com/',
-            description:
-              'Built a high-performance e-commerce storefront focused on scalability, clean product merchandising, and user engagement, integrating third-party payment gateways and shipping providers.',
-          },
-          {
-            code: '04.4',
-            title: 'Python Music Suggestor',
-            category: 'Python Recommendation App',
-            image: 'images/musicsuggestor.png',
-            fallbackText: 'Music+Suggestor',
-            tags: ['Python', 'Algorithms', 'Object-Oriented Programming (OOP)'],
-            liveUrl: null,
-            description:
-              'Built an interactive Python application that recommends songs tailored to a user’s musical taste based on a structured sequence of preference responses, architected with clean object-oriented principles.',
-          },
-        ],
-
-        presentations: [
-          {
-            code: '05.1',
-            subject: 'Kruskal’s Algorithm',
-            course: 'Graph Theory and Applications',
-            language: 'English',
-            venue: 'Presented at SRBIAU (English)',
-            pdf: 'pdfs/Kruskal’s-Algorithm.pdf',
-            description:
-              'Presentation explaining Kruskal’s Algorithm for finding a Minimum Spanning Tree in weighted graphs, covering the greedy approach, step-by-step execution, and computational complexity.',
-          },
-          {
-            code: '05.2',
-            subject: 'Docker',
-            course: 'Operating Systems',
-            language: 'English',
-            venue: 'Presented at SRBIAU (English)',
-            pdf: 'pdfs/Docker-Presentation.pdf',
-            description:
-              'An in-depth view of containerization technology using Docker, covering its core concepts, architecture, and practical benefits in modern software deployment.',
-          },
-          {
-            code: '05.3',
-            subject: '8-Queen Problem',
-            course: 'Artificial Intelligence',
-            language: 'English',
-            venue: 'Presented at SRBIAU (English)',
-            pdf: 'pdfs/8-Queen Presentation.pdf',
-            description:
-              'Solving the classic 8-Queen puzzle using AI search and constraint satisfaction techniques including Hill Climbing, Brute Force Search, Backtracking, Genetic Algorithms, and Simulated Annealing.',
-          },
-          {
-            code: '05.4',
-            subject: 'Domain Name System (DNS)',
-            course: 'Networking',
-            language: 'Persian',
-            venue: 'Presented at SRBIAU (Persian)',
-            pdf: 'pdfs/DNS.pdf',
-            description:
-              'An in-depth look at the Domain Name System (DNS), explaining its hierarchical structure, resolution pipeline, and critical role in internet infrastructure.',
-          },
-          {
-            code: '05.5',
-            subject: 'Cryptography',
-            course: 'Computer Systems',
-            language: 'Persian',
-            venue: 'Presented at SRBIAU (Persian)',
-            pdf: 'pdfs/Cryptography-Computer Systems.pdf',
-            description:
-              'A presentation tracing Cryptography from its historical origins through modern foundational encryption algorithms used in computer systems.',
-          },
-          {
-            code: '05.6',
-            subject: 'Proof of Theories (Matrices)',
-            course: 'Basics of Matrices & Linear Algebra',
-            language: 'Persian',
-            venue: 'Presented at SRBIAU (Persian)',
-            pdf: 'pdfs/Proof of Theory-Basics of Matrices and Linear Algebra.pdf',
-            description:
-              'Formal proof of two foundational theorems in Matrices and Linear Algebra delivered as an academic seminar presentation.',
-          },
-          {
-            code: '05.7',
-            subject: 'Linear Algebra in ML',
-            course: 'Linear Algebra',
-            language: 'Persian',
-            venue: 'Presented at SRBIAU (Persian)',
-            pdf: 'pdfs/Linear-Algebra-ML-Applications.pdf',
-            description:
-              'Discusses the practical applications of linear algebra—vector spaces, transformations, and decompositions—in modern machine learning models.',
-          },
-          {
-            code: '05.8',
-            subject: 'Proof of Theory (Algebra)',
-            course: 'Algebra',
-            language: 'Persian',
-            venue: 'Presented at SRBIAU (Persian)',
-            pdf: 'pdfs/Proof of Theory-Algebra Presentation.pdf',
-            description:
-              'Formal mathematical proof of a theorem in abstract Algebra delivered as an undergraduate presentation.',
-          },
-          {
-            code: '05.9',
-            subject: 'Catalan Numbers & Proofs',
-            course: 'Intro to Combinations',
-            language: 'Persian',
-            venue: 'Presented at SRBIAU (Persian)',
-            pdf: 'pdfs/Catalan Numbers-Algebra.pdf',
-            description:
-              'Proof of two theorems in combinatorial mathematics centered on Catalan numbers, delivered in an academic seminar presentation.',
-          },
-        ],
-
-        courses: [
-          { code: '01', title: 'Artificial Intelligence' },
-          {
-            code: '02',
-            title: 'Topics in CS',
-            subtitle: 'Machine Learning · GitHub Repo',
-            url: 'https://github.com/DearShervin/ML_Course_Assignments',
-          },
-          { code: '03', title: 'Data Structures & Algorithms' },
-          { code: '04', title: 'Linear Algebra' },
-          { code: '05', title: 'Numerical Linear Algebra' },
-          { code: '06', title: 'Numerical Analysis' },
-          { code: '07', title: 'Linear Programming' },
-          { code: '08', title: 'Probability 1' },
-          { code: '09', title: 'Principles of Operating Systems' },
-          { code: '10', title: 'Compiler' },
-          { code: '11', title: 'Logic and Set Theory' },
-          { code: '12', title: 'Theory of Computation' },
-        ],
-      };
-
-      // -----------------------------------------------------------------------
-      // 2. DOM References & State
-      // -----------------------------------------------------------------------
-      const viewport = document.getElementById('horizontal-viewport');
-      const chapters = Array.from(document.querySelectorAll('.chapter'));
-      const archiveGrid = document.getElementById('archive-grid');
-      const talksGrid = document.getElementById('talks-grid');
-      const coursesGrid = document.getElementById('courses-grid');
-      const scrubber = document.getElementById('timeline-scrubber');
-      const progressFill = document.getElementById('timeline-progress-fill');
-      const ticksLayer = document.getElementById('timeline-ticks-layer');
-      const labelsContainer = document.getElementById('timeline-labels');
-      const mobileActiveLabel = document.getElementById('mobile-active-label');
-      const mobileNextBtn = document.getElementById('mobile-next-btn');
-      const scrollPromptBtn = document.getElementById('scroll-prompt-btn');
-      const scrollPromptText = document.getElementById('scroll-prompt-text');
-      const scrollPromptArrow = document.getElementById('scroll-prompt-arrow');
-      const drawer = document.getElementById('editorial-drawer');
-      const drawerBackdrop = document.getElementById('editorial-drawer-backdrop');
-      const drawerCloseBtn = document.getElementById('drawer-close-btn');
-      const drawerKicker = document.getElementById('drawer-kicker');
-      const drawerContent = document.getElementById('drawer-content');
-      const toastBanner = document.getElementById('toast-banner');
-
-      let targetScrollLeft = 0;
-      let currentScrollLeft = 0;
-      let isAnimating = false;
-      let isDraggingTrack = false;
-      let dragStartX = 0;
-      let dragStartScroll = 0;
-      let isScrubbing = false;
-      let toastTimer = null;
-
-      // -----------------------------------------------------------------------
-      // 3. Static Asset Path Resolution + Graceful Fallbacks
-      // -----------------------------------------------------------------------
-      function encodeRelativeAsset(path) {
-        return './' + path.split('/').map(encodeURIComponent).join('/');
-      }
-
-      function encodeRemoteAsset(path) {
-        return REMOTE_BASE + path.split('/').map(encodeURIComponent).join('/');
-      }
-
-      function attachImageFallback(img, assetPath, fallbackLabel) {
-        let triedRemote = false;
-        img.addEventListener('error', () => {
-          if (!triedRemote) {
-            triedRemote = true;
-            img.src = encodeRemoteAsset(assetPath);
-          } else {
-            img.src = `https://placehold.co/640x400/EAE6DC/1B1A18?text=${encodeURIComponent(fallbackLabel || 'Portfolio')}`;
-          }
-        });
-      }
-
-      function initializeAssets() {
-        document.querySelectorAll('[data-asset-src]').forEach((img) => {
-          const rel = img.getAttribute('data-asset-src');
-          if (!rel) return;
-          attachImageFallback(img, rel, img.alt || 'Shervin Iranaghideh');
-          img.src = encodeRelativeAsset(rel);
-        });
-
-        document.querySelectorAll('[data-asset-href]').forEach((link) => {
-          const rel = link.getAttribute('data-asset-href');
-          if (!rel) return;
-          link.href = encodeRelativeAsset(rel);
-        });
-      }
-
-      function showToast(message) {
-        toastBanner.textContent = message;
-        toastBanner.classList.remove('is-hidden');
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toastBanner.classList.add('is-hidden');
-        }, 2200);
-      }
-
-      // -----------------------------------------------------------------------
-      // 4. Populate Projects (04), Talks (05), and Coursework (07)
-      // -----------------------------------------------------------------------
-      function renderProjects() {
-        archiveGrid.innerHTML = '';
-        PORTFOLIO_DATA.projects.forEach((proj, idx) => {
-          const card = document.createElement('article');
-          card.className = 'group cursor-pointer space-y-1.5 focus:outline-none';
-          card.setAttribute('role', 'button');
-          card.setAttribute('tabindex', '0');
-          card.setAttribute('data-project-index', String(idx));
-          card.setAttribute('aria-label', `Inspect project ${proj.title}`);
-
-          const frame = document.createElement('div');
-          frame.className = 'visual-frame aspect-[16/10] w-full';
-
-          const img = document.createElement('img');
-          img.alt = proj.title;
-          img.loading = 'lazy';
-          attachImageFallback(img, proj.image, proj.fallbackText);
-          img.src = encodeRelativeAsset(proj.image);
-          frame.appendChild(img);
-
-          const meta = document.createElement('div');
-          meta.className = 'space-y-0.5';
-          meta.innerHTML = `
-            <div class="flex items-baseline justify-between gap-2">
-              <span class="text-[10px] font-bold tracking-[0.06em] text-accent">${proj.code}</span>
-              <span class="text-[9.5px] uppercase tracking-[0.06em] text-muted group-hover:text-ink transition-colors">DOSSIER &nearr;</span>
-            </div>
-            <h3 class="text-[12px] sm:text-[12.5px] font-bold text-ink group-hover:text-accent transition-colors leading-tight truncate">
-              ${proj.title}
-            </h3>
-            <p class="text-[10.5px] text-muted truncate">${proj.tags.slice(0, 3).join(' · ')}</p>
-          `;
-
-          card.appendChild(frame);
-          card.appendChild(meta);
-          archiveGrid.appendChild(card);
-        });
-      }
-
-      function renderTalks() {
-        talksGrid.innerHTML = '';
-        PORTFOLIO_DATA.presentations.forEach((talk, idx) => {
-          const item = document.createElement('article');
-          item.className =
-            'talk-item py-2 px-1.5 -mx-1.5 border-b border-hairline/15 flex flex-col justify-between gap-1 focus:outline-none focus:ring-1 focus:ring-accent';
-          item.setAttribute('role', 'button');
-          item.setAttribute('tabindex', '0');
-          item.setAttribute('data-talk-index', String(idx));
-          item.setAttribute('aria-label', `Read abstract for ${talk.subject}`);
-
-          const pdfHref = encodeRelativeAsset(talk.pdf);
-          item.innerHTML = `
-            <div class="flex items-baseline justify-between gap-2">
-              <span class="text-[10px] font-bold tracking-[0.06em] text-accent">${talk.code}</span>
-              <span class="text-[9.5px] font-medium uppercase tracking-[0.07em] text-muted">${talk.language}</span>
-            </div>
-            <h3 class="text-[12px] font-bold text-ink leading-snug">${talk.subject}</h3>
-            <div class="flex items-center justify-between gap-2 text-[10.5px]">
-              <span class="text-muted truncate">${talk.course}</span>
-              <a
-                href="${pdfHref}"
-                download
-                data-stop-talk-drawer="true"
-                class="font-bold uppercase tracking-[0.07em] text-accent hover:text-accentHover flex-shrink-0 pl-1"
-              >
-                PDF &darr;
-              </a>
-            </div>
-          `;
-          talksGrid.appendChild(item);
-        });
-      }
-
-      function renderCourses() {
-        coursesGrid.innerHTML = '';
-        PORTFOLIO_DATA.courses.forEach((course) => {
-          const row = document.createElement('div');
-          row.className = 'py-1.5 border-b border-hairline/15 flex items-start gap-2.5';
-
-          if (course.url) {
-            row.innerHTML = `
-              <span class="text-[10px] font-bold tracking-[0.06em] text-accent pt-0.5 flex-shrink-0">${course.code}</span>
-              <div class="min-w-0 leading-snug">
-                <a
-                  href="${course.url}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="font-semibold text-ink hover:text-accent underline decoration-hairline/35 hover:decoration-accent transition-colors inline-flex items-center gap-1"
-                >
-                  <span>${course.title}</span>
-                  <span class="text-accent text-[11px]" aria-hidden="true">&nearr;</span>
-                </a>
-                <div class="text-[10.5px] text-muted mt-0.5">${course.subtitle}</div>
-              </div>
-            `;
-          } else {
-            row.innerHTML = `
-              <span class="text-[10px] font-bold tracking-[0.06em] text-muted pt-0.5 flex-shrink-0">${course.code}</span>
-              <span class="font-medium text-ink/90 leading-snug">${course.title}</span>
-            `;
-          }
-
-          coursesGrid.appendChild(row);
-        });
-      }
-
-      // -----------------------------------------------------------------------
-      // 5. Bottom Timeline Ticks & Labels (1-to-1 Geometric Alignment)
-      // -----------------------------------------------------------------------
-      function getTickPercentages() {
-        const total = PORTFOLIO_DATA.chapters.length;
-        const w = window.innerWidth;
-        let start = 0;
-        let end = 80;
-
-        if (w < 640) {
-          start = 4;
-          end = 96;
-        } else if (w < 1024) {
-          start = 0;
-          end = 88;
-        } else if (w < 1280) {
-          start = 0;
-          end = 76;
-        } else {
-          start = 0;
-          end = 80;
-        }
-
-        return PORTFOLIO_DATA.chapters.map((_, idx) =>
-          total > 1 ? start + (idx / (total - 1)) * (end - start) : start
-        );
-      }
-
-      function buildTimelineControls() {
-        ticksLayer.innerHTML = '';
-        labelsContainer.innerHTML = '';
-
-        const tickPcts = getTickPercentages();
-        PORTFOLIO_DATA.chapters.forEach((ch, idx) => {
-          const pct = tickPcts[idx];
-
-          const tick = document.createElement('span');
-          tick.className = 'timeline-tick';
-          tick.style.left = `${pct}%`;
-          ticksLayer.appendChild(tick);
-
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className =
-            'timeline-label-btn text-left leading-tight py-0.5 focus:outline-none transition-colors group';
-          btn.style.left = `${pct}%`;
-          btn.setAttribute('data-scroll-chapter', String(idx));
-          btn.innerHTML = `
-            <div class="text-[11px] font-bold tracking-[0.04em] text-ink group-hover:text-accent transition-colors">${ch.code}</div>
-            <div class="hidden sm:block text-[8.5px] md:text-[9px] tracking-[0.06em] uppercase text-muted group-hover:text-ink transition-colors">${ch.label}</div>
-          `;
-          labelsContainer.appendChild(btn);
-        });
-      }
-
-      function repositionTimelineControls() {
-        const tickPcts = getTickPercentages();
-        const ticks = ticksLayer.querySelectorAll('.timeline-tick');
-        const labelBtns = labelsContainer.querySelectorAll('.timeline-label-btn');
-        tickPcts.forEach((pct, idx) => {
-          if (ticks[idx]) ticks[idx].style.left = `${pct}%`;
-          if (labelBtns[idx]) labelBtns[idx].style.left = `${pct}%`;
-        });
-      }
-
-      // -----------------------------------------------------------------------
-      // 6. Horizontal Scroll Helpers & Exact Chapter-to-Bar Sync
-      // -----------------------------------------------------------------------
-      function getMaxScroll() {
-        return Math.max(0, viewport.scrollWidth - viewport.clientWidth);
-      }
-
-      function clampScroll(val) {
-        return Math.max(0, Math.min(getMaxScroll(), val));
-      }
-
-      /**
-       * Maps every chapter (01 through 08) to a unique, strictly increasing
-       * scroll anchor in [0, maxScroll] so every section — including 08 CONTACT —
-       * aligns 1-to-1 with its timeline tick and highlights accurately.
-       */
-      function getChapterAnchors() {
-        const maxScroll = getMaxScroll();
-        if (maxScroll <= 0 || chapters.length <= 1) {
-          return chapters.map(() => 0);
-        }
-        const startOffset = chapters[0].offsetLeft;
-        const endOffset = chapters[chapters.length - 1].offsetLeft;
-        const span = Math.max(1, endOffset - startOffset);
-        return chapters.map((ch) => ((ch.offsetLeft - startOffset) / span) * maxScroll);
-      }
-
-      function getActiveChapterIndex() {
-        const anchors = getChapterAnchors();
-        let activeIdx = 0;
-        let minDist = Infinity;
-        anchors.forEach((anchor, idx) => {
-          const dist = Math.abs(viewport.scrollLeft - anchor);
-          if (dist < minDist) {
-            minDist = dist;
-            activeIdx = idx;
-          }
-        });
-        return activeIdx;
-      }
-
-      function updateTimelineUI() {
-        const maxScroll = getMaxScroll();
-        const scrollLeft = viewport.scrollLeft;
-        const anchors = getChapterAnchors();
-        const tickPcts = getTickPercentages();
-        const lastIdx = anchors.length - 1;
-
-        let mappedPct = tickPcts[0];
-        if (maxScroll > 0 && lastIdx > 0) {
-          for (let i = 0; i < lastIdx; i++) {
-            if (scrollLeft <= anchors[i + 1] || i === lastIdx - 1) {
-              const segSpan = Math.max(0.001, anchors[i + 1] - anchors[i]);
-              const t = Math.max(0, Math.min(1, (scrollLeft - anchors[i]) / segSpan));
-              mappedPct = tickPcts[i] + t * (tickPcts[i + 1] - tickPcts[i]);
-              break;
-            }
-          }
-        }
-
-        const visualPct = Math.max(tickPcts[0] + 1.4, mappedPct);
-        progressFill.style.width = `${visualPct}%`;
-
-        const overallPct = maxScroll > 0 ? Math.round((scrollLeft / maxScroll) * 100) : 0;
-        scrubber.setAttribute('aria-valuenow', String(overallPct));
-
-        const activeIdx = getActiveChapterIndex();
-        const labelBtns = labelsContainer.querySelectorAll('.timeline-label-btn');
-        labelBtns.forEach((btn, idx) => {
-          const codeEl = btn.firstElementChild;
-          const nameEl = btn.lastElementChild;
-          if (idx === activeIdx) {
-            codeEl.classList.add('text-accent');
-            codeEl.classList.remove('text-ink');
-            nameEl.classList.add('text-accent', 'font-semibold');
-            nameEl.classList.remove('text-muted', 'text-ink', 'font-medium');
-          } else {
-            codeEl.classList.remove('text-accent');
-            codeEl.classList.add('text-ink');
-            nameEl.classList.remove('text-accent', 'font-semibold', 'text-ink', 'font-medium');
-            nameEl.classList.add('text-muted');
-          }
-        });
-
-        const activeChapter = PORTFOLIO_DATA.chapters[activeIdx];
-        if (mobileActiveLabel && activeChapter) {
-          mobileActiveLabel.textContent = `${activeChapter.code} / ${activeChapter.label}`;
-        }
-        if (mobileNextBtn) {
-          mobileNextBtn.innerHTML =
-            activeIdx === lastIdx ? '&larr; BACK TO 01' : 'SWIPE OR NEXT &rarr;';
-        }
-
-        if (activeIdx === lastIdx) {
-          scrollPromptText.textContent = 'BACK TO START';
-          scrollPromptArrow.innerHTML = '&larr;';
-        } else {
-          scrollPromptText.textContent = 'SCROLL TO EXPLORE';
-          scrollPromptArrow.innerHTML = '&rarr;';
-        }
-      }
-
-      function animateScroll() {
-        if (!isAnimating) return;
-
-        const diff = targetScrollLeft - currentScrollLeft;
-        if (Math.abs(diff) < 0.6) {
-          currentScrollLeft = targetScrollLeft;
-          viewport.scrollLeft = currentScrollLeft;
-          updateTimelineUI();
-          isAnimating = false;
-          return;
-        }
-
-        currentScrollLeft += diff * 0.14;
-        viewport.scrollLeft = currentScrollLeft;
-        updateTimelineUI();
-        requestAnimationFrame(animateScroll);
-      }
-
-      function smoothScrollTo(x) {
-        currentScrollLeft = viewport.scrollLeft;
-        targetScrollLeft = clampScroll(x);
-        if (!isAnimating) {
-          isAnimating = true;
-          requestAnimationFrame(animateScroll);
-        }
-      }
-
-      function scrollToChapter(index) {
-        const anchors = getChapterAnchors();
-        if (anchors[index] === undefined) return;
-        smoothScrollTo(anchors[index]);
-      }
-
-      // -----------------------------------------------------------------------
-      // 7. Wheel, Drag, Scrubber & Keyboard Navigation
-      // -----------------------------------------------------------------------
-      viewport.addEventListener(
-        'wheel',
-        (e) => {
-          if (!drawer.classList.contains('is-closed')) return;
-          // Allow inner vertical scroll only if a chapter actually overflows vertically
-          const chapterEl = e.target.closest('.chapter');
-          if (chapterEl && chapterEl.scrollHeight > chapterEl.clientHeight + 2) {
-            const atTop = chapterEl.scrollTop <= 0 && e.deltaY < 0;
-            const atBottom =
-              chapterEl.scrollTop + chapterEl.clientHeight >= chapterEl.scrollHeight - 1 &&
-              e.deltaY > 0;
-            if (!atTop && !atBottom && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-              return;
-            }
-          }
-
-          const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-          if (delta === 0) return;
-          e.preventDefault();
-          const base = isAnimating ? targetScrollLeft : viewport.scrollLeft;
-          smoothScrollTo(base + delta * 1.15);
-        },
-        { passive: false }
-      );
-
-      viewport.addEventListener('mousedown', (e) => {
-        if (e.target.closest('a, button, input, textarea, [data-project-index], [data-talk-index]')) {
-          return;
-        }
-        isDraggingTrack = true;
-        isAnimating = false;
-        viewport.classList.add('is-dragging');
-        dragStartX = e.pageX;
-        dragStartScroll = viewport.scrollLeft;
-      });
-
-      window.addEventListener('mousemove', (e) => {
-        if (isScrubbing) {
-          scrubToClientX(e.clientX);
-          return;
-        }
-        if (!isDraggingTrack) return;
-        const dx = e.pageX - dragStartX;
-        viewport.scrollLeft = clampScroll(dragStartScroll - dx);
-        currentScrollLeft = viewport.scrollLeft;
-        targetScrollLeft = viewport.scrollLeft;
-        updateTimelineUI();
-      });
-
-      window.addEventListener('mouseup', () => {
-        if (isDraggingTrack) {
-          isDraggingTrack = false;
-          viewport.classList.remove('is-dragging');
-        }
-        isScrubbing = false;
-      });
-
-      viewport.addEventListener(
-        'scroll',
-        () => {
-          if (!isAnimating) {
-            currentScrollLeft = viewport.scrollLeft;
-            targetScrollLeft = viewport.scrollLeft;
-            updateTimelineUI();
-          }
-        },
-        { passive: true }
-      );
-
-      function scrubToClientX(clientX) {
-        const rect = scrubber.getBoundingClientRect();
-        const clickPct = ((clientX - rect.left) / rect.width) * 100;
-        const tickPcts = getTickPercentages();
-        const anchors = getChapterAnchors();
-        const lastIdx = tickPcts.length - 1;
-        const clampedPct = Math.max(tickPcts[0], Math.min(tickPcts[lastIdx], clickPct));
-
-        let dest = 0;
-        for (let i = 0; i < lastIdx; i++) {
-          if (clampedPct <= tickPcts[i + 1] || i === lastIdx - 1) {
-            const segSpan = Math.max(0.001, tickPcts[i + 1] - tickPcts[i]);
-            const t = Math.max(0, Math.min(1, (clampedPct - tickPcts[i]) / segSpan));
-            dest = anchors[i] + t * (anchors[i + 1] - anchors[i]);
-            break;
-          }
-        }
-
-        isAnimating = false;
-        viewport.scrollLeft = clampScroll(dest);
-        currentScrollLeft = viewport.scrollLeft;
-        targetScrollLeft = viewport.scrollLeft;
-        updateTimelineUI();
-      }
-
-      scrubber.addEventListener('mousedown', (e) => {
-        isScrubbing = true;
-        scrubToClientX(e.clientX);
-      });
-
-      scrubber.addEventListener(
-        'touchstart',
-        (e) => {
-          isScrubbing = true;
-          if (e.touches[0]) scrubToClientX(e.touches[0].clientX);
-        },
-        { passive: true }
-      );
-
-      window.addEventListener(
-        'touchmove',
-        (e) => {
-          if (isScrubbing && e.touches[0]) {
-            scrubToClientX(e.touches[0].clientX);
-          }
-        },
-        { passive: true }
-      );
-
-      window.addEventListener('touchend', () => {
-        isScrubbing = false;
-      });
-
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !drawer.classList.contains('is-closed')) {
-          closeDrawer();
-          return;
-        }
-        if (
-          !drawer.classList.contains('is-closed') ||
-          ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)
-        ) {
-          return;
-        }
-        if (e.key === 'ArrowRight') {
-          e.preventDefault();
-          const base = isAnimating ? targetScrollLeft : viewport.scrollLeft;
-          smoothScrollTo(base + 320);
-        } else if (e.key === 'ArrowLeft') {
-          e.preventDefault();
-          const base = isAnimating ? targetScrollLeft : viewport.scrollLeft;
-          smoothScrollTo(base - 320);
-        }
-      });
-
-      // -----------------------------------------------------------------------
-      // 8. Slide-Over Editorial Drawer (Index, Project Dossier, Talk Abstract)
-      // -----------------------------------------------------------------------
-      function openDrawer(kicker, htmlContent) {
-        drawerKicker.textContent = kicker;
-        drawerContent.innerHTML = htmlContent;
-        drawer.classList.remove('is-closed');
-        drawer.setAttribute('aria-hidden', 'false');
-      }
-
-      function closeDrawer() {
-        drawer.classList.add('is-closed');
-        drawer.setAttribute('aria-hidden', 'true');
-      }
-
-      function openIndexDrawer() {
-        const chapterItems = PORTFOLIO_DATA.chapters
-          .map(
-            (ch, idx) => `
-              <button
-                type="button"
-                data-drawer-jump="${idx}"
-                class="w-full text-left py-3 border-b border-hairline/20 flex items-baseline justify-between gap-4 group"
-              >
-                <div class="flex items-baseline gap-3">
-                  <span class="text-[11px] font-bold text-accent">${ch.code}</span>
-                  <span class="text-[13.5px] font-semibold text-ink group-hover:text-accent transition-colors">${ch.title}</span>
-                </div>
-                <span class="text-xs text-muted group-hover:text-accent transition-colors">&rarr;</span>
-              </button>
-            `
-          )
-          .join('');
-
-        openDrawer(
-          'PORTFOLIO INDEX',
-          `
-            <div class="space-y-4">
-              <p class="text-[12.5px] leading-relaxed text-muted">
-                Jump directly to any chapter across Shervin Iranaghideh’s horizontal research &amp; engineering timeline.
-              </p>
-              <div class="border-t border-hairline/20">
-                ${chapterItems}
-              </div>
-              <div class="pt-2 flex flex-wrap gap-3">
-                <a
-                  href="${encodeRelativeAsset('pdfs/Shervin-Iranaghideh-CV.pdf')}"
-                  download
-                  class="inline-flex items-center gap-2 bg-accent hover:bg-accentHover text-[#F8F6F1] text-[11px] font-semibold uppercase tracking-[0.09em] px-4 py-2 rounded-[3px] transition-colors"
-                >
-                  <span>DOWNLOAD CV</span>
-                  <span>&darr;</span>
-                </a>
-                <a
-                  href="${encodeRelativeAsset('pdfs/Syllabi.pdf')}"
-                  download
-                  class="inline-flex items-center gap-2 border border-hairline/35 hover:border-accent text-ink hover:text-accent text-[11px] font-semibold uppercase tracking-[0.09em] px-4 py-2 rounded-[3px] transition-colors"
-                >
-                  <span>COURSE SYLLABI</span>
-                  <span>&darr;</span>
-                </a>
-              </div>
-            </div>
-          `
-        );
-      }
-
-      function openProjectDossier(index) {
-        const proj = PORTFOLIO_DATA.projects[index];
-        if (!proj) return;
-
-        const tagsHtml = proj.tags
-          .map((t) => `<span class="accent-tag">${t}</span>`)
-          .join('');
-
-        const liveLinkHtml = proj.liveUrl
-          ? `
-            <a
-              href="${proj.liveUrl}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 bg-accent hover:bg-accentHover text-[#F8F6F1] text-[11px] font-semibold uppercase tracking-[0.09em] px-4 py-2.5 rounded-[3px] transition-colors"
-            >
-              <span>VISIT LIVE WEBSITE</span>
-              <span>&nearr;</span>
-            </a>
-          `
-          : `<span class="text-[11px] uppercase tracking-[0.08em] text-muted">Standalone Python Application</span>`;
-
-        openDrawer(
-          `PROJECT DOSSIER · ${proj.code}`,
-          `
-            <div class="space-y-4">
-              <div>
-                <div class="text-[10.5px] font-semibold uppercase tracking-[0.09em] text-muted">${proj.category}</div>
-                <h3 class="text-xl font-extrabold tracking-[-0.02em] text-ink mt-1">${proj.title}</h3>
-              </div>
-
-              <div class="visual-frame aspect-[16/10] w-full">
-                <img id="drawer-project-img" src="${encodeRelativeAsset(proj.image)}" alt="${proj.title}" />
-              </div>
-
-              <p class="text-[13px] leading-[1.65] text-ink/90">
-                ${proj.description}
-              </p>
-
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                ${tagsHtml}
-              </div>
-
-              <div class="pt-3 border-t border-hairline/20 flex items-center justify-between gap-3">
-                ${liveLinkHtml}
-                <button
-                  type="button"
-                  id="back-to-index-btn"
-                  class="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted hover:text-ink transition-colors"
-                >
-                  INDEX
-                </button>
-              </div>
-            </div>
-          `
-        );
-
-        const drawerImg = document.getElementById('drawer-project-img');
-        if (drawerImg) {
-          attachImageFallback(drawerImg, proj.image, proj.fallbackText);
-        }
-      }
-
-      function openTalkDossier(index) {
-        const talk = PORTFOLIO_DATA.presentations[index];
-        if (!talk) return;
-
-        openDrawer(
-          `ACADEMIC PRESENTATION · ${talk.code}`,
-          `
-            <div class="space-y-4">
-              <div>
-                <div class="text-[10.5px] font-semibold uppercase tracking-[0.09em] text-muted">${talk.course}</div>
-                <h3 class="text-xl font-extrabold tracking-[-0.02em] text-ink mt-1">${talk.subject}</h3>
-              </div>
-
-              <div class="flex flex-wrap gap-1.5">
-                <span class="accent-tag">${talk.language}</span>
-                <span class="inline-flex items-center px-2 py-0.5 border border-hairline/25 text-[10px] font-semibold uppercase tracking-[0.07em] text-ink/80 rounded-[2px]">
-                  SRBIAU
-                </span>
-              </div>
-
-              <div class="border-t border-hairline/20 pt-4">
-                <div class="text-[10px] font-bold uppercase tracking-[0.09em] text-muted mb-1.5">
-                  ABSTRACT &amp; SCOPE
-                </div>
-                <p class="text-[13.5px] leading-[1.68] text-ink/90">
-                  ${talk.description}
-                </p>
-                <p class="text-[11.5px] italic text-muted mt-3">
-                  ${talk.venue}
-                </p>
-              </div>
-
-              <div class="pt-4 border-t border-hairline/20 flex flex-wrap items-center justify-between gap-3">
-                <a
-                  href="${encodeRelativeAsset(talk.pdf)}"
-                  download
-                  class="inline-flex items-center gap-2 bg-accent hover:bg-accentHover text-[#F8F6F1] text-[11px] font-semibold uppercase tracking-[0.09em] px-4 py-2.5 rounded-[3px] transition-colors"
-                >
-                  <span>DOWNLOAD SLIDES PDF</span>
-                  <span>&darr;</span>
-                </a>
-                <button
-                  type="button"
-                  id="back-to-index-btn"
-                  class="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted hover:text-ink transition-colors"
-                >
-                  INDEX
-                </button>
-              </div>
-            </div>
-          `
-        );
-      }
-
-      // -----------------------------------------------------------------------
-      // 9. Event Delegation & Form / Clipboard Handlers
-      // -----------------------------------------------------------------------
-      document.getElementById('brand-home-btn').addEventListener('click', () => scrollToChapter(0));
-      document.getElementById('nav-index-btn').addEventListener('click', openIndexDrawer);
-      drawerCloseBtn.addEventListener('click', closeDrawer);
-      drawerBackdrop.addEventListener('click', closeDrawer);
-
-      document.addEventListener('click', (e) => {
-        // Chapter jump buttons (Header, Intro, Projects, Bottom Timeline)
-        const scrollBtn = e.target.closest('[data-scroll-chapter]');
-        if (scrollBtn) {
-          const idx = Number(scrollBtn.getAttribute('data-scroll-chapter'));
-          if (!Number.isNaN(idx)) scrollToChapter(idx);
-          return;
-        }
-
-        // Index drawer chapter jump
-        const drawerJump = e.target.closest('[data-drawer-jump]');
-        if (drawerJump) {
-          const idx = Number(drawerJump.getAttribute('data-drawer-jump'));
-          closeDrawer();
-          if (!Number.isNaN(idx)) scrollToChapter(idx);
-          return;
-        }
-
-        // Back to Index inside drawer
-        if (e.target.closest('#back-to-index-btn')) {
-          openIndexDrawer();
-          return;
-        }
-
-        // Direct PDF click inside a Talk card should download without opening drawer
-        if (e.target.closest('[data-stop-talk-drawer]')) {
-          return;
-        }
-
-        // Talk card click -> slide-over panel
-        const talkCard = e.target.closest('[data-talk-index]');
-        if (talkCard) {
-          const idx = Number(talkCard.getAttribute('data-talk-index'));
-          if (!Number.isNaN(idx)) openTalkDossier(idx);
-          return;
-        }
-
-        // Project card click -> slide-over panel
-        const projectCard = e.target.closest('[data-project-index]');
-        if (projectCard) {
-          const idx = Number(projectCard.getAttribute('data-project-index'));
-          if (!Number.isNaN(idx)) openProjectDossier(idx);
-        }
-      });
-
-      // Keyboard activation for Project & Talk cards
-      document.addEventListener('keydown', (e) => {
-        if (e.key !== 'Enter' && e.key !== ' ') return;
-        const talkCard = e.target.closest('[data-talk-index]');
-        if (talkCard) {
-          e.preventDefault();
-          openTalkDossier(Number(talkCard.getAttribute('data-talk-index')));
-          return;
-        }
-        const projectCard = e.target.closest('[data-project-index]');
-        if (projectCard) {
-          e.preventDefault();
-          openProjectDossier(Number(projectCard.getAttribute('data-project-index')));
-        }
-      });
-
-      // Bottom-right Desktop & Mobile Next buttons
-      function advanceOrResetChapter() {
-        const lastIdx = chapters.length - 1;
-        const activeIdx = getActiveChapterIndex();
-        scrollToChapter(activeIdx >= lastIdx ? 0 : activeIdx + 1);
-      }
-
-      scrollPromptBtn.addEventListener('click', advanceOrResetChapter);
-      if (mobileNextBtn) {
-        mobileNextBtn.addEventListener('click', advanceOrResetChapter);
-      }
-
-      // Copy Email (iFrame-safe execCommand fallback)
-      const copyEmailBtn = document.getElementById('copy-email-btn');
-      if (copyEmailBtn) {
-        copyEmailBtn.addEventListener('click', () => {
-          const email = 'sherviniranaghideh@gmail.com';
-          const temp = document.createElement('textarea');
-          temp.value = email;
-          temp.setAttribute('readonly', '');
-          temp.style.position = 'fixed';
-          temp.style.opacity = '0';
-          document.body.appendChild(temp);
-          temp.select();
-          try {
-            document.execCommand('copy');
-            showToast('Email copied to clipboard');
-          } catch (err) {
-            showToast(email);
-          }
-          document.body.removeChild(temp);
-        });
-      }
-
-      // Static Mailto Contact Form
-      const contactForm = document.getElementById('static-contact-form');
-      if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const name = document.getElementById('contact-name').value.trim();
-          const email = document.getElementById('contact-email').value.trim();
-          const subject =
-            document.getElementById('contact-subject').value.trim() ||
-            `Portfolio Inquiry from ${name}`;
-          const message = document.getElementById('contact-message').value.trim();
-
-          const body = `From: ${name} (${email})\n\n${message}`;
-          const mailtoUrl = `mailto:sherviniranaghideh@gmail.com?subject=${encodeURIComponent(
-            subject
-          )}&body=${encodeURIComponent(body)}`;
-
-          window.location.href = mailtoUrl;
-          showToast('Opening your email client...');
-        });
-      }
-
-      // -----------------------------------------------------------------------
-      // 10. Initialize Everything on Load & Handle Resize
-      // -----------------------------------------------------------------------
-      initializeAssets();
-      renderProjects();
-      renderTalks();
-      renderCourses();
-      buildTimelineControls();
-      updateTimelineUI();
-
-      window.addEventListener('resize', () => {
-        repositionTimelineControls();
-        updateTimelineUI();
-      });
-    })();
-  </script>
+  <script src="./app.js"></script>
 </body>
 </html>
